@@ -73,6 +73,24 @@
             color: #1e293b;
         }
 
+        /* Estrutura de suporte para paginação na impressão (neutra na tela) */
+        .print-layout-table,
+        .print-layout-tbody,
+        .print-layout-tr,
+        .print-layout-td {
+            display: block;
+            width: auto;
+            border: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .print-layout-thead,
+        .print-layout-tfoot,
+        .print-sidebar-bg {
+            display: none;
+        }
+
         /* ======================================================= */
         /* PLACEHOLDERS INTELIGENTES                               */
         /* ======================================================= */
@@ -1197,40 +1215,139 @@
                 color-adjust: exact !important;
             }
 
-            body {
+            html, body {
                 background: none !important;
                 padding: 0 !important;
                 margin: 0 !important;
+                display: block !important;
+                width: var(--page-w) !important;
+            }
+
+            /* Camada fixa que pinta a coluna esquerda em todas as páginas impressas */
+            .print-sidebar-bg {
+                display: block !important;
+                position: fixed !important;
+                top: 0 !important;
+                bottom: 0 !important;
+                left: 0 !important;
+                width: 72mm !important;
+                background-color: var(--sidebar-bg) !important;
+                border-right: 1px solid var(--border-light) !important;
+                z-index: 0 !important;
+            }
+
+            /* Tabela estrutural invisível na tela para garantir margem superior/inferior em TODAS as folhas */
+            .print-layout-table {
+                display: table !important;
+                width: var(--page-w) !important;
+                border-collapse: collapse !important;
+                position: relative !important;
+                z-index: 1 !important;
+            }
+
+            .print-layout-thead {
+                display: table-header-group !important;
+            }
+
+            .print-layout-tfoot {
+                display: table-footer-group !important;
+            }
+
+            .print-layout-tbody {
+                display: table-row-group !important;
+            }
+
+            .print-layout-tr {
+                display: table-row !important;
+            }
+
+            .print-layout-td {
+                display: table-cell !important;
+                padding: 0 !important;
+                vertical-align: top !important;
+            }
+
+            .print-spacer-cell {
+                height: 8mm !important;
+                padding: 0 !important;
+                border: none !important;
             }
 
             .page {
                 margin: 0 !important;
                 box-shadow: none !important;
+                background: transparent !important;
                 width: var(--page-w) !important;
-                min-height: 297mm !important;
+                min-height: 0 !important;
                 height: auto !important;
                 max-height: none !important;
                 overflow: visible !important;
+                display: block !important;
             }
 
-            /* Evita quebras indesejadas no meio de itens */
-            .timeline-item, .grid-row, .squad-block {
-                break-inside: avoid !important;
-                page-break-inside: avoid !important;
-            }
+                .page::after {
+                    content: "";
+                    display: table;
+                    clear: both;
+                }
 
             .sidebar {
-                background-color: var(--sidebar-bg) !important;
-                min-height: 100% !important;
+                background-color: transparent !important;
+                border-right: none !important;
+                float: left !important;
+                width: 72mm !important;
+                min-height: 0 !important;
+                display: block !important;
+                padding: 0 20px !important;
+            }
+
+            .main {
+                display: flow-root !important;
+                margin-left: 72mm !important;
+                width: 138mm !important;
+                padding: 0 26px !important;
+                position: relative !important;
+            }
+
+            .header-name {
+                margin-top: 0 !important;
             }
 
             .geo-logo-box {
                 background: var(--sidebar-bg) !important;
+                top: -8mm !important;
+                right: 0 !important;
+                z-index: 20 !important;
             }
 
                 .geo-logo-box::after {
                     background: var(--accent-cyan) !important;
                 }
+
+            /* Proteção contra títulos órfãos e quebras no meio de blocos */
+            .section-title,
+            .sidebar-title,
+            .job-role {
+                break-after: avoid !important;
+                page-break-after: avoid !important;
+            }
+
+            .profile-container,
+            .header-name,
+            .contact-item,
+            .skill-item,
+            .soft-skill-tag,
+            .grid-row,
+            .squad-block,
+            .timeline-item:not(:has(.squad-block)) {
+                break-inside: avoid !important;
+                page-break-inside: avoid !important;
+            }
+
+            .timeline-item:has(.squad-block) {
+                break-inside: auto !important;
+                page-break-inside: auto !important;
+            }
 
             .progress-bar-container {
                 background-color: var(--bar-track) !important;
@@ -1250,6 +1367,7 @@
                 color: var(--accent-cyan) !important;
             }
 
+            /* Oculta ferramentas de edição, placeholders vazios e eventuais espaçadores antigos */
             .top-toolbar,
             .dev-footer,
             .del-btn,
@@ -1266,6 +1384,8 @@
             .profile-overlay,
             .add-photo-placeholder,
             .add-logo-placeholder,
+            .spacer-item,
+            .spacer-controls,
             [data-placeholder]:empty::before {
                 display: none !important;
                 content: "" !important;
@@ -1274,10 +1394,26 @@
             .contact-item:has([data-placeholder]:empty) {
                 display: none !important;
             }
+
+            /* Oculta seções inteiras quando estiverem vazias */
+            #sec-contact:not(:has(.contact-item:not(:has([data-placeholder]:empty)))),
+            #sec-links:not(:has(.contact-item:not(:has([data-placeholder]:empty)))),
+            #sec-hard-skills:not(:has(.skill-item)),
+            #sec-soft-skills:not(:has(.soft-skill-tag)),
+            #sec-exp:not(:has(.timeline-item)),
+            #sec-edu:not(:has(.grid-row)),
+            #sec-cert:not(:has(.grid-row)),
+            .section-title:has(+ .about-text:empty),
+            .about-text:empty {
+                display: none !important;
+            }
         }
     </style>
 </head>
 <body class="font-inter">
+
+    <!-- Fundo fixo da barra lateral para impressão contínua em todas as folhas -->
+    <div class="print-sidebar-bg" aria-hidden="true"></div>
 
     <!-- HEADER COM FERRAMENTAS UNIFICADAS -->
     <header class="top-toolbar">
@@ -1350,169 +1486,190 @@
     <input type="file" id="photoFileInput" accept="image/*" style="display: none;">
     <input type="file" id="logoFileInput" accept="image/*" style="display: none;">
 
-    <!-- CONTÊINER DO CURRÍCULO -->
-    <div id="cvWrapper">
+    <!-- TABELA ESTRUTURAL DE IMPRESSÃO (INVISÍVEL NA TELA) -->
+    <table class="print-layout-table" role="presentation">
+        <thead class="print-layout-thead" aria-hidden="true">
+            <tr class="print-layout-tr">
+                <td class="print-layout-td print-spacer-cell"></td>
+            </tr>
+        </thead>
+        <tfoot class="print-layout-tfoot" aria-hidden="true">
+            <tr class="print-layout-tr">
+                <td class="print-layout-td print-spacer-cell"></td>
+            </tr>
+        </tfoot>
+        <tbody class="print-layout-tbody">
+            <tr class="print-layout-tr">
+                <td class="print-layout-td">
 
-        <!-- PÁGINA 1 -->
-        <div class="page" id="page-1">
-            <div class="sidebar">
-                <!-- Foto de perfil com avatar neutro inicial -->
-                <div class="profile-container" id="profileContainer">
-                    <div class="profile-avatar-placeholder" id="profileAvatar">
-                        <i class="fa-solid fa-user"></i>
-                    </div>
-                    <img id="profileImg" src="" alt="Foto">
-                    <div class="profile-overlay">
-                        <span style="font-size: 10px; font-weight: 700;">Foto de Perfil</span>
-                        <div class="profile-overlay-btns">
-                            <button class="profile-btn-icon" title="Carregar do Computador (Comprimida)" onclick="document.getElementById('photoFileInput').click()">
-                                <i class="fa-solid fa-upload"></i>
-                            </button>
-                            <button class="profile-btn-icon" title="Colar Link da Web" onclick="promptPhotoUrl()">
-                                <i class="fa-solid fa-link"></i>
-                            </button>
-                            <button class="profile-btn-icon btn-del-photo" title="Remover Foto" onclick="removePhoto()">
-                                <i class="fa-solid fa-trash-can"></i>
-                            </button>
+                    <!-- CONTÊINER DO CURRÍCULO -->
+                    <div id="cvWrapper">
+
+                        <!-- PÁGINA 1 -->
+                        <div class="page" id="page-1">
+                            <div class="sidebar">
+                                <!-- Foto de perfil com avatar neutro inicial -->
+                                <div class="profile-container" id="profileContainer">
+                                    <div class="profile-avatar-placeholder" id="profileAvatar">
+                                        <i class="fa-solid fa-user"></i>
+                                    </div>
+                                    <img id="profileImg" src="" alt="Foto">
+                                    <div class="profile-overlay">
+                                        <span style="font-size: 10px; font-weight: 700;">Foto de Perfil</span>
+                                        <div class="profile-overlay-btns">
+                                            <button class="profile-btn-icon" title="Carregar do Computador (Comprimida)" onclick="document.getElementById('photoFileInput').click()">
+                                                <i class="fa-solid fa-upload"></i>
+                                            </button>
+                                            <button class="profile-btn-icon" title="Colar Link da Web" onclick="promptPhotoUrl()">
+                                                <i class="fa-solid fa-link"></i>
+                                            </button>
+                                            <button class="profile-btn-icon btn-del-photo" title="Remover Foto" onclick="removePhoto()">
+                                                <i class="fa-solid fa-trash-can"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Botão visível na página para adicionar foto quando removida -->
+                                <div class="add-photo-placeholder" onclick="restorePhoto()">
+                                    <i class="fa-solid fa-camera" style="font-size: 16px;"></i>
+                                    <span>+ Adicionar Foto</span>
+                                </div>
+
+                                <!-- SEÇÃO INFORMAÇÕES (SEM O TÍTULO "CONTATO") -->
+                                <div class="sidebar-section" id="sec-contact">
+                                    <div class="contact-items-list" id="contactContainer">
+                                        <!-- Itens dinâmicos de informações -->
+                                    </div>
+
+                                    <!-- Dropdown Sólido para Adicionar Informação -->
+                                    <div class="dropdown-wrapper">
+                                        <button class="add-item-btn" onclick="toggleDropdown('contactDropdown', event)">
+                                            <i class="fa-solid fa-plus"></i> Adicionar Informação
+                                        </button>
+                                        <div class="dropdown-menu" id="contactDropdown">
+                                            <div class="dropdown-item" onclick="addContactItem('email')"><i class="fa-solid fa-envelope"></i> E-mail</div>
+                                            <div class="dropdown-item" onclick="addContactItem('whatsapp')"><i class="fa-brands fa-whatsapp"></i> WhatsApp</div>
+                                            <div class="dropdown-item" onclick="addContactItem('phone')"><i class="fa-solid fa-phone"></i> Telefone</div>
+                                            <div class="dropdown-item" onclick="addContactItem('address')"><i class="fa-solid fa-location-dot"></i> Localização / Endereço</div>
+                                            <div class="dropdown-item" onclick="addContactItem('personal')"><i class="fa-solid fa-id-card"></i> Dados Civis (Idade, Estado Civil)</div>
+                                            <div class="dropdown-item" onclick="addContactItem('workmode')"><i class="fa-solid fa-briefcase"></i> Modalidade (Remoto / Híbrido)</div>
+                                            <div class="dropdown-item" onclick="addContactItem('driver')"><i class="fa-solid fa-id-badge"></i> CNH / Habilitação</div>
+                                            <div class="dropdown-item" onclick="addContactItem('custom_info')"><i class="fa-solid fa-circle-info"></i> Outra Informação</div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- SEÇÃO LINKS DINÂMICA -->
+                                <div class="sidebar-section" id="sec-links">
+                                    <div class="sidebar-title" contenteditable="true">LINKS</div>
+                                    <div class="contact-items-list" id="linksContainer">
+                                        <!-- Itens dinâmicos de links -->
+                                    </div>
+
+                                    <!-- Dropdown Sólido para Adicionar Link -->
+                                    <div class="dropdown-wrapper">
+                                        <button class="add-item-btn" onclick="toggleDropdown('linksDropdown', event)">
+                                            <i class="fa-solid fa-plus"></i> Adicionar Link
+                                        </button>
+                                        <div class="dropdown-menu" id="linksDropdown">
+                                            <div class="dropdown-item" onclick="addLinkItem('linkedin')"><i class="fa-brands fa-linkedin"></i> LinkedIn</div>
+                                            <div class="dropdown-item" onclick="addLinkItem('github')"><i class="fa-brands fa-github"></i> GitHub</div>
+                                            <div class="dropdown-item" onclick="addLinkItem('website')"><i class="fa-solid fa-globe"></i> Site / Portfólio</div>
+                                            <div class="dropdown-item" onclick="addLinkItem('instagram')"><i class="fa-brands fa-instagram"></i> Instagram</div>
+                                            <div class="dropdown-item" onclick="addLinkItem('facebook')"><i class="fa-brands fa-facebook"></i> Facebook</div>
+                                            <div class="dropdown-item" onclick="addLinkItem('twitter')"><i class="fa-brands fa-x-twitter"></i> X (Twitter)</div>
+                                            <div class="dropdown-item" onclick="addLinkItem('custom')"><i class="fa-solid fa-link"></i> Link Personalizado</div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- HARD SKILLS -->
+                                <div class="sidebar-section" id="sec-hard-skills">
+                                    <div class="sidebar-title" contenteditable="true">HARD SKILLS</div>
+                                    <div id="skillsContainer">
+                                        <!-- Hard Skills Dinâmicas -->
+                                    </div>
+                                    <button class="add-item-btn" id="addSkillBtn"><i class="fa-solid fa-plus"></i> Adicionar Hard Skill</button>
+                                </div>
+
+                                <!-- SOFT SKILLS -->
+                                <div class="sidebar-section" id="sec-soft-skills">
+                                    <div class="sidebar-title" contenteditable="true">SOFT SKILLS</div>
+                                    <div class="soft-skills-wrap" id="softSkillsContainer">
+                                        <!-- Soft Skills Dinâmicas -->
+                                    </div>
+                                    <button class="add-item-btn" id="addSoftSkillBtn" onclick="addSoftSkill()"><i class="fa-solid fa-plus"></i> Adicionar Soft Skill</button>
+                                </div>
+
+                            </div>
+
+                            <div class="main">
+                                <!-- Logo Geométrico Integrado -->
+                                <div class="geo-logo-box">
+                                    <div class="geo-logo-tools">
+                                        <label title="Carregar do PC (Comprimido)" onclick="document.getElementById('logoFileInput').click()"><i class="fa-solid fa-upload"></i></label>
+                                        <button title="Colar Link da Web" onclick="promptLogoUrl()"><i class="fa-solid fa-link"></i></button>
+                                        <button title="Inverter cores da imagem" onclick="toggleLogoInvert()"><i class="fa-solid fa-circle-half-stroke"></i></button>
+                                        <button title="Remover logo" class="btn-del-logo" onclick="removeLogos()"><i class="fa-solid fa-trash-can"></i></button>
+                                    </div>
+                                    <div class="logo-text-wrap">
+                                        <div class="logo-title" contenteditable="true" data-placeholder="SUA EMPRESA"></div>
+                                        <div class="logo-sub" contenteditable="true" data-placeholder="CONSULTORIA & INOVAÇÃO"></div>
+                                    </div>
+                                    <img class="logo-img" alt="Logo">
+                                </div>
+
+                                <!-- Botão visível na página para adicionar logo quando removido -->
+                                <div class="add-logo-placeholder" onclick="restoreLogos()">
+                                    <i class="fa-solid fa-image"></i>
+                                    <span>+ Adicionar Logo / Ícone</span>
+                                </div>
+
+                                <div class="header-name">
+                                    <div class="candidate-name" id="candidateName" contenteditable="true" data-placeholder="SEU NOME COMPLETO"></div>
+                                    <div class="candidate-role" contenteditable="true" data-placeholder="SEU CARGO / ÁREA DE ATUAÇÃO"></div>
+                                </div>
+
+                                <div class="section-title" contenteditable="true">SOBRE MIM</div>
+                                <div class="about-text" contenteditable="true" data-placeholder="Escreva aqui um breve resumo sobre sua trajetória profissional, principais qualificações técnicas e comportamentais, desafios superados e objetivos de carreira..."></div>
+
+                                <!-- Seção Experiência Profissional -->
+                                <div class="section-block" id="sec-exp">
+                                    <div class="section-title" contenteditable="true">EXPERIÊNCIA PROFISSIONAL</div>
+                                    <div class="items-list" id="expContainer">
+                                        <!-- Totalmente limpo -->
+                                    </div>
+                                    <button class="add-content-btn" onclick="addNewExperience()"><i class="fa-solid fa-plus"></i> Adicionar Experiência</button>
+                                </div>
+
+                                <!-- Seção Formação -->
+                                <div class="section-block" id="sec-edu">
+                                    <div class="section-title" contenteditable="true">FORMAÇÃO</div>
+                                    <div class="items-list" id="eduContainer">
+                                        <!-- Formações Dinâmicas -->
+                                    </div>
+                                    <button class="add-content-btn" onclick="addNewEducation()"><i class="fa-solid fa-plus"></i> Adicionar Formação</button>
+                                </div>
+
+                                <!-- Seção Certificações -->
+                                <div class="section-block" id="sec-cert">
+                                    <div class="section-title" contenteditable="true">CERTIFICAÇÕES</div>
+                                    <div class="items-list" id="certContainer">
+                                        <!-- Certificações Dinâmicas -->
+                                    </div>
+                                    <button class="add-content-btn" onclick="addNewCertification()"><i class="fa-solid fa-plus"></i> Adicionar Certificação</button>
+                                </div>
+
+                            </div>
                         </div>
-                    </div>
-                </div>
 
-                <!-- Botão visível na página para adicionar foto quando removida -->
-                <div class="add-photo-placeholder" onclick="restorePhoto()">
-                    <i class="fa-solid fa-camera" style="font-size: 16px;"></i>
-                    <span>+ Adicionar Foto</span>
-                </div>
-
-                <!-- SEÇÃO INFORMAÇÕES (SEM O TÍTULO "CONTATO") -->
-                <div class="sidebar-section" id="sec-contact">
-                    <div class="contact-items-list" id="contactContainer">
-                        <!-- Itens dinâmicos de informações -->
                     </div>
 
-                    <!-- Dropdown Sólido para Adicionar Informação -->
-                    <div class="dropdown-wrapper">
-                        <button class="add-item-btn" onclick="toggleDropdown('contactDropdown', event)">
-                            <i class="fa-solid fa-plus"></i> Adicionar Informação
-                        </button>
-                        <div class="dropdown-menu" id="contactDropdown">
-                            <div class="dropdown-item" onclick="addContactItem('email')"><i class="fa-solid fa-envelope"></i> E-mail</div>
-                            <div class="dropdown-item" onclick="addContactItem('whatsapp')"><i class="fa-brands fa-whatsapp"></i> WhatsApp</div>
-                            <div class="dropdown-item" onclick="addContactItem('phone')"><i class="fa-solid fa-phone"></i> Telefone</div>
-                            <div class="dropdown-item" onclick="addContactItem('address')"><i class="fa-solid fa-location-dot"></i> Localização / Endereço</div>
-                            <div class="dropdown-item" onclick="addContactItem('personal')"><i class="fa-solid fa-id-card"></i> Dados Civis (Idade, Estado Civil)</div>
-                            <div class="dropdown-item" onclick="addContactItem('workmode')"><i class="fa-solid fa-briefcase"></i> Modalidade (Remoto / Híbrido)</div>
-                            <div class="dropdown-item" onclick="addContactItem('driver')"><i class="fa-solid fa-id-badge"></i> CNH / Habilitação</div>
-                            <div class="dropdown-item" onclick="addContactItem('custom_info')"><i class="fa-solid fa-circle-info"></i> Outra Informação</div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- SEÇÃO LINKS DINÂMICA -->
-                <div class="sidebar-section" id="sec-links">
-                    <div class="sidebar-title" contenteditable="true">LINKS</div>
-                    <div class="contact-items-list" id="linksContainer">
-                        <!-- Itens dinâmicos de links -->
-                    </div>
-
-                    <!-- Dropdown Sólido para Adicionar Link -->
-                    <div class="dropdown-wrapper">
-                        <button class="add-item-btn" onclick="toggleDropdown('linksDropdown', event)">
-                            <i class="fa-solid fa-plus"></i> Adicionar Link
-                        </button>
-                        <div class="dropdown-menu" id="linksDropdown">
-                            <div class="dropdown-item" onclick="addLinkItem('linkedin')"><i class="fa-brands fa-linkedin"></i> LinkedIn</div>
-                            <div class="dropdown-item" onclick="addLinkItem('github')"><i class="fa-brands fa-github"></i> GitHub</div>
-                            <div class="dropdown-item" onclick="addLinkItem('website')"><i class="fa-solid fa-globe"></i> Site / Portfólio</div>
-                            <div class="dropdown-item" onclick="addLinkItem('instagram')"><i class="fa-brands fa-instagram"></i> Instagram</div>
-                            <div class="dropdown-item" onclick="addLinkItem('facebook')"><i class="fa-brands fa-facebook"></i> Facebook</div>
-                            <div class="dropdown-item" onclick="addLinkItem('twitter')"><i class="fa-brands fa-x-twitter"></i> X (Twitter)</div>
-                            <div class="dropdown-item" onclick="addLinkItem('custom')"><i class="fa-solid fa-link"></i> Link Personalizado</div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- HARD SKILLS -->
-                <div class="sidebar-section" id="sec-hard-skills">
-                    <div class="sidebar-title" contenteditable="true">HARD SKILLS</div>
-                    <div id="skillsContainer">
-                        <!-- Hard Skills Dinâmicas -->
-                    </div>
-                    <button class="add-item-btn" id="addSkillBtn"><i class="fa-solid fa-plus"></i> Adicionar Hard Skill</button>
-                </div>
-
-                <!-- SOFT SKILLS -->
-                <div class="sidebar-section" id="sec-soft-skills">
-                    <div class="sidebar-title" contenteditable="true">SOFT SKILLS</div>
-                    <div class="soft-skills-wrap" id="softSkillsContainer">
-                        <!-- Soft Skills Dinâmicas -->
-                    </div>
-                    <button class="add-item-btn" id="addSoftSkillBtn" onclick="addSoftSkill()"><i class="fa-solid fa-plus"></i> Adicionar Soft Skill</button>
-                </div>
-
-            </div>
-
-            <div class="main">
-                <!-- Logo Geométrico Integrado -->
-                <div class="geo-logo-box">
-                    <div class="geo-logo-tools">
-                        <label title="Carregar do PC (Comprimido)" onclick="document.getElementById('logoFileInput').click()"><i class="fa-solid fa-upload"></i></label>
-                        <button title="Colar Link da Web" onclick="promptLogoUrl()"><i class="fa-solid fa-link"></i></button>
-                        <button title="Inverter cores da imagem" onclick="toggleLogoInvert()"><i class="fa-solid fa-circle-half-stroke"></i></button>
-                        <button title="Remover logo" class="btn-del-logo" onclick="removeLogos()"><i class="fa-solid fa-trash-can"></i></button>
-                    </div>
-                    <div class="logo-text-wrap">
-                        <div class="logo-title" contenteditable="true" data-placeholder="SUA EMPRESA"></div>
-                        <div class="logo-sub" contenteditable="true" data-placeholder="CONSULTORIA & INOVAÇÃO"></div>
-                    </div>
-                    <img class="logo-img" alt="Logo">
-                </div>
-
-                <!-- Botão visível na página para adicionar logo quando removido -->
-                <div class="add-logo-placeholder" onclick="restoreLogos()">
-                    <i class="fa-solid fa-image"></i>
-                    <span>+ Adicionar Logo / Ícone</span>
-                </div>
-
-                <div class="header-name">
-                    <div class="candidate-name" id="candidateName" contenteditable="true" data-placeholder="SEU NOME COMPLETO"></div>
-                    <div class="candidate-role" contenteditable="true" data-placeholder="SEU CARGO / ÁREA DE ATUAÇÃO"></div>
-                </div>
-
-                <div class="section-title" contenteditable="true">SOBRE MIM</div>
-                <div class="about-text" contenteditable="true" data-placeholder="Escreva aqui um breve resumo sobre sua trajetória profissional, principais qualificações técnicas e comportamentais, desafios superados e objetivos de carreira..."></div>
-
-                <!-- Seção Experiência Profissional -->
-                <div class="section-block" id="sec-exp">
-                    <div class="section-title" contenteditable="true">EXPERIÊNCIA PROFISSIONAL</div>
-                    <div class="items-list" id="expContainer">
-                        <!-- Totalmente limpo -->
-                    </div>
-                    <button class="add-content-btn" onclick="addNewExperience()"><i class="fa-solid fa-plus"></i> Adicionar Experiência</button>
-                </div>
-
-                <!-- Seção Formação -->
-                <div class="section-block" id="sec-edu">
-                    <div class="section-title" contenteditable="true">FORMAÇÃO</div>
-                    <div class="items-list" id="eduContainer">
-                        <!-- Formações Dinâmicas -->
-                    </div>
-                    <button class="add-content-btn" onclick="addNewEducation()"><i class="fa-solid fa-plus"></i> Adicionar Formação</button>
-                </div>
-
-                <!-- Seção Certificações (Livre para se acomodar na Folha 1) -->
-                <div class="section-block" id="sec-cert">
-                    <div class="section-title" contenteditable="true">CERTIFICAÇÕES</div>
-                    <div class="items-list" id="certContainer">
-                        <!-- Certificações Dinâmicas -->
-                    </div>
-                    <button class="add-content-btn" onclick="addNewCertification()"><i class="fa-solid fa-plus"></i> Adicionar Certificação</button>
-                </div>
-
-            </div>
-        </div>
-
-    </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
 
     <script>
         // =======================================================
@@ -1565,7 +1722,7 @@
         }
 
         // =======================================================
-        // 2. SALVAMENTO AUTOMÁTICO (localStorage)
+        // 2. LIMPEZA ESTRUTURAL E SALVAMENTO AUTOMÁTICO
         // =======================================================
         const STORAGE_KEY_HTML = 'curriculo_clean_html_v23';
         const STORAGE_KEY_CUSTOM_COLOR = 'curriculo_clean_color_v23';
@@ -1576,6 +1733,36 @@
         const STORAGE_KEY_LOGO_INVERT = 'curriculo_clean_logoinvert_v23';
         const STORAGE_KEY_PHOTO_URL = 'curriculo_clean_photourl_v23';
         const STORAGE_KEY_LOGO_URL = 'curriculo_clean_logourl_v23';
+
+        function stripInlineFontSizes(rootEl) {
+            if (!rootEl) return;
+            rootEl.querySelectorAll('[style*="font-size"]').forEach(el => {
+                if (el.closest('[contenteditable="true"]')) {
+                    el.style.removeProperty('font-size');
+                    if (!el.getAttribute('style') || el.getAttribute('style').trim() === '') {
+                        el.removeAttribute('style');
+                    }
+                }
+            });
+        }
+
+        function sanitizeCvDom() {
+            const cvWrapper = document.getElementById('cvWrapper');
+            if (!cvWrapper) return;
+
+            // Remove espaçadores de versões antigas (.spacer-item / .spacer-controls)
+            cvWrapper.querySelectorAll('.spacer-item, .spacer-controls').forEach(el => el.remove());
+
+            // Remove font-size inline gerado acidentalmente ao editar/colar em contenteditable
+            stripInlineFontSizes(cvWrapper);
+
+            // Garante placeholders limpos em campos vazios
+            cvWrapper.querySelectorAll('[contenteditable="true"][data-placeholder]').forEach(el => {
+                if (el.innerText.trim() === '') {
+                    el.innerHTML = '';
+                }
+            });
+        }
 
         let saveTimeout = null;
         function triggerAutoSave() {
@@ -1729,6 +1916,8 @@
         // 4. EXPORTAR E IMPORTAR JSON
         // =======================================================
         function exportJSON() {
+            sanitizeCvDom();
+
             const candidateNameEl = document.getElementById('candidateName');
             let rawName = candidateNameEl ? candidateNameEl.innerText.replace(/\r?\n|\r/g, ' ').replace(/\s+/g, ' ').trim() : '';
             const fileName = rawName ? `Currículo - ${rawName}.json` : 'Currículo.json';
@@ -1773,9 +1962,14 @@
                     const data = JSON.parse(evt.target.result);
                     if (data.html) {
                         document.getElementById('cvWrapper').innerHTML = data.html;
+                        sanitizeCvDom();
                     }
                     if (data.themeColor) applyCustomThemeColor(data.themeColor);
-                    if (data.fontFamily) changeFontFamily(data.fontFamily);
+                    if (data.fontFamily) {
+                        changeFontFamily(data.fontFamily);
+                        const fontSelect = document.querySelector('.font-select');
+                        if (fontSelect) fontSelect.value = data.fontFamily;
+                    }
                     if (data.fontScale) {
                         currentFontScale = data.fontScale;
                         document.documentElement.style.setProperty('--font-scale', currentFontScale);
@@ -1885,7 +2079,7 @@
         const CONTACT_CONFIG = {
             email: { icon: 'fa-solid fa-envelope', placeholder: 'seusuario@email.com', type: 'email' },
             whatsapp: { icon: 'fa-brands fa-whatsapp', placeholder: '(00) 00000-0000', type: 'whatsapp' },
-            phone: { icon: 'fa-solid fa-phone', placeholder: '(00) 0000-0000', type: 'phone' },
+            phone: { icon: 'fa-solid fa-phone', placeholder: '(00) 00000-0000', type: 'phone' },
             address: { icon: 'fa-solid fa-location-dot', placeholder: 'Sua Cidade - UF, Brasil', type: 'address' },
             personal: { icon: 'fa-solid fa-id-card', placeholder: 'Brasileiro(a), Solteiro(a), 30 anos', type: 'text' },
             workmode: { icon: 'fa-solid fa-briefcase', placeholder: 'Remoto / Híbrido / PJ ou CLT', type: 'text' },
@@ -1961,7 +2155,7 @@
         // 7. ADICIONAR E EXCLUIR ITENS & SUB-EXPERIÊNCIAS
         // =======================================================
         function deleteItem(btn) {
-            const item = btn.closest('.timeline-item, .grid-row, .soft-skill-tag, .contact-item');
+            const item = btn.closest('.timeline-item, .grid-row, .soft-skill-tag, .contact-item, .spacer-item');
             if (item) {
                 item.remove();
                 triggerAutoSave();
@@ -2109,16 +2303,16 @@
                     const rawText = candidateNameEl.innerText.replace(/\r?\n|\r/g, ' ').replace(/\s+/g, ' ').trim();
                     document.title = rawText ? `Currículo - ${rawText}` : 'Currículo';
                 }
-                candidateNameEl.addEventListener('input', () => {
+                candidateNameEl.oninput = () => {
                     syncDocumentTitle();
                     triggerAutoSave();
-                });
+                };
                 syncDocumentTitle();
             }
 
             const cvWrapper = document.getElementById('cvWrapper');
             if (cvWrapper) {
-                cvWrapper.addEventListener('input', (e) => {
+                cvWrapper.oninput = (e) => {
                     const target = e.target;
                     const parentItem = target.closest('.contact-item');
 
@@ -2144,8 +2338,13 @@
                         }
                     }
 
+                    const editableHost = target.closest('[contenteditable="true"]');
+                    if (editableHost) {
+                        stripInlineFontSizes(editableHost);
+                    }
+
                     triggerAutoSave();
-                });
+                };
             }
 
             const photoFileInput = document.getElementById('photoFileInput');
@@ -2239,21 +2438,21 @@
                     triggerAutoSave();
                 };
             }
-
-            document.addEventListener('input', (e) => {
-                const el = e.target;
-                if (el.isContentEditable && el.hasAttribute('data-placeholder')) {
-                    if (el.innerText.trim() === '') el.innerHTML = '';
-                }
-            });
-
-            document.addEventListener('focusout', (e) => {
-                const el = e.target;
-                if (el.isContentEditable && el.hasAttribute('data-placeholder')) {
-                    if (el.innerText.trim() === '') el.innerHTML = '';
-                }
-            });
         }
+
+        document.addEventListener('input', (e) => {
+            const el = e.target;
+            if (el.isContentEditable && el.hasAttribute('data-placeholder')) {
+                if (el.innerText.trim() === '') el.innerHTML = '';
+            }
+        });
+
+        document.addEventListener('focusout', (e) => {
+            const el = e.target;
+            if (el.isContentEditable && el.hasAttribute('data-placeholder')) {
+                if (el.innerText.trim() === '') el.innerHTML = '';
+            }
+        });
 
         // =======================================================
         // 9. GESTÃO DE FOTO E LOGO
@@ -2428,6 +2627,8 @@
             const savedHtml = localStorage.getItem(STORAGE_KEY_HTML);
             if (savedHtml) {
                 document.getElementById('cvWrapper').innerHTML = savedHtml;
+                sanitizeCvDom();
+                triggerAutoSave();
             }
 
             const savedPhotoUrl = localStorage.getItem(STORAGE_KEY_PHOTO_URL);
