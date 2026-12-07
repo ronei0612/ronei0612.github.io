@@ -1386,20 +1386,23 @@
             .add-logo-placeholder,
             .spacer-item,
             .spacer-controls,
+            .print-hidden-empty,
             [data-placeholder]:empty::before {
                 display: none !important;
                 content: "" !important;
             }
 
-            .contact-item:has([data-placeholder]:empty) {
+            .contact-item:has([data-placeholder]:empty),
+            .skill-item:has(.skill-name:empty),
+            .soft-skill-tag:has(span:empty) {
                 display: none !important;
             }
 
-            /* Oculta seções inteiras quando estiverem vazias */
+            /* Oculta seções inteiras quando estiverem vazias ou só com itens vazios */
             #sec-contact:not(:has(.contact-item:not(:has([data-placeholder]:empty)))),
             #sec-links:not(:has(.contact-item:not(:has([data-placeholder]:empty)))),
-            #sec-hard-skills:not(:has(.skill-item)),
-            #sec-soft-skills:not(:has(.soft-skill-tag)),
+            #sec-hard-skills:not(:has(.skill-item:not(:has(.skill-name:empty)))),
+            #sec-soft-skills:not(:has(.soft-skill-tag:not(:has(span:empty)))),
             #sec-exp:not(:has(.timeline-item)),
             #sec-edu:not(:has(.grid-row)),
             #sec-cert:not(:has(.grid-row)),
@@ -1753,6 +1756,9 @@
             // Remove espaçadores de versões antigas (.spacer-item / .spacer-controls)
             cvWrapper.querySelectorAll('.spacer-item, .spacer-controls').forEach(el => el.remove());
 
+            // Remove marcações temporárias de impressão
+            cvWrapper.querySelectorAll('.print-hidden-empty').forEach(el => el.classList.remove('print-hidden-empty'));
+
             // Remove font-size inline gerado acidentalmente ao editar/colar em contenteditable
             stripInlineFontSizes(cvWrapper);
 
@@ -1763,6 +1769,33 @@
                 }
             });
         }
+
+        function updatePrintEmptyStates() {
+            sanitizeCvDom();
+
+            const hardSkillsSec = document.getElementById('sec-hard-skills');
+            if (hardSkillsSec) {
+                const hasFilledSkill = Array.from(hardSkillsSec.querySelectorAll('.skill-item')).some(item => {
+                    const nameEl = item.querySelector('.skill-name');
+                    return nameEl && nameEl.innerText.trim() !== '';
+                });
+                hardSkillsSec.classList.toggle('print-hidden-empty', !hasFilledSkill);
+            }
+
+            const softSkillsSec = document.getElementById('sec-soft-skills');
+            if (softSkillsSec) {
+                const hasFilledSoft = Array.from(softSkillsSec.querySelectorAll('.soft-skill-tag')).some(tag => {
+                    const spanEl = tag.querySelector('span');
+                    return spanEl && spanEl.innerText.trim() !== '';
+                });
+                softSkillsSec.classList.toggle('print-hidden-empty', !hasFilledSoft);
+            }
+        }
+
+        window.addEventListener('beforeprint', updatePrintEmptyStates);
+        window.addEventListener('afterprint', () => {
+            document.querySelectorAll('.print-hidden-empty').forEach(el => el.classList.remove('print-hidden-empty'));
+        });
 
         let saveTimeout = null;
         function triggerAutoSave() {
