@@ -21,6 +21,13 @@
     <!-- Ícones Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
+    <style id="dynamicPrintPageStyle">
+        @page {
+            size: A4;
+            margin: 0;
+        }
+    </style>
+
     <style>
         :root {
             /* Variáveis Dinâmicas de Tema */
@@ -73,7 +80,7 @@
             color: #1e293b;
         }
 
-        /* Estrutura de suporte para paginação na impressão (neutra na tela) */
+        /* Estrutura de suporte para paginação na impressão do Modo Visual (neutra na tela) */
         .print-layout-table,
         .print-layout-tbody,
         .print-layout-tr,
@@ -189,6 +196,37 @@
             text-transform: uppercase;
         }
 
+        /* SELETOR DE MODO (VISUAL / ATS) */
+        .mode-switch {
+            display: inline-flex;
+            background: #0f172a;
+            border: 1px solid #475569;
+            border-radius: 7px;
+            padding: 2px;
+            gap: 2px;
+        }
+
+        .mode-btn {
+            background: transparent;
+            border: none;
+            color: #94a3b8;
+            font-size: 10.5px;
+            font-weight: 700;
+            padding: 3px 9px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+
+            .mode-btn:hover {
+                color: #ffffff;
+            }
+
+            .mode-btn.active {
+                background: var(--accent-sidebar);
+                color: #0f172a;
+            }
+
         /* SELETOR DE CORES ÚNICO */
         .theme-picker-wrapper {
             position: relative;
@@ -240,6 +278,7 @@
             .btn-font-size:hover {
                 background: var(--accent-sidebar);
                 border-color: var(--accent-sidebar);
+                color: #0f172a;
             }
 
         .font-select {
@@ -325,7 +364,7 @@
                 }
 
         /* ======================================================= */
-        /* ESTRUTURA FLUIDA DA PÁGINA (SEM CORTES)                 */
+        /* ESTRUTURA FLUIDA DA PÁGINA - MODO VISUAL                */
         /* ======================================================= */
         .page {
             width: var(--page-w);
@@ -1102,7 +1141,7 @@
         }
 
         .squad-block .job-bullets li {
-            padding-left: 6px; /* Alinhamento exato com a primeira letra da badge */
+            padding-left: 6px;
             margin-bottom: 2.5px;
             line-height: 1.38;
             min-height: 14px;
@@ -1201,13 +1240,252 @@
             }
 
         /* ======================================================= */
-        /* REGRAS DE IMPRESSÃO NATIVA DO NAVEGADOR                 */
+        /* MODO ATS (1 COLUNA LINEAR SEMÂNTICA)                    */
         /* ======================================================= */
-        @page {
-            size: A4;
-            margin: 0;
+        .ats-preview-banner {
+            display: none;
+            width: var(--page-w);
+            background: #0f172a;
+            color: #e2e8f0;
+            border: 1px solid rgba(56, 189, 248, 0.35);
+            border-radius: 8px;
+            padding: 9px 14px;
+            margin-bottom: 12px;
+            font-size: 11.5px;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
         }
 
+            .ats-preview-banner strong {
+                color: #38bdf8;
+            }
+
+        .ats-back-btn {
+            background: #1e293b;
+            border: 1px solid #475569;
+            color: #ffffff;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+            .ats-back-btn:hover {
+                background: #38bdf8;
+                border-color: #38bdf8;
+                color: #0f172a;
+            }
+
+        #atsView {
+            display: none;
+            width: var(--page-w);
+            min-height: var(--page-h);
+            background: #ffffff;
+            color: #111827;
+            padding: 14mm 16mm;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+            margin-bottom: 25px;
+            font-size: calc(10px * var(--font-scale));
+            line-height: 1.45;
+        }
+
+        body.ats-mode .print-layout-table,
+        body.ats-mode .print-sidebar-bg,
+        body.ats-mode #toolbarColorGroup,
+        body.ats-mode #restorePhotoBtn,
+        body.ats-mode #restoreLogoBtn {
+            display: none !important;
+        }
+
+        body.ats-mode .ats-preview-banner {
+            display: flex;
+        }
+
+        body.ats-mode #atsView {
+            display: block;
+        }
+
+        .ats-header {
+            margin-bottom: 12px;
+            border-bottom: 1.5px solid #111827;
+            padding-bottom: 9px;
+        }
+
+        .ats-name {
+            font-size: calc(21px * var(--font-scale));
+            font-weight: 800;
+            color: #000000;
+            letter-spacing: 0.2px;
+            line-height: 1.15;
+            text-transform: uppercase;
+        }
+
+        .ats-role {
+            font-size: calc(11.5px * var(--font-scale));
+            font-weight: 700;
+            color: #1f2937;
+            margin-top: 2px;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+
+        .ats-meta-line {
+            font-size: calc(9.2px * var(--font-scale));
+            color: #374151;
+            margin-top: 5px;
+            line-height: 1.4;
+        }
+
+            .ats-meta-line a {
+                color: #111827;
+                text-decoration: none;
+            }
+
+                .ats-meta-line a:hover {
+                    text-decoration: underline;
+                }
+
+        .ats-section {
+            margin-top: 11px;
+        }
+
+        .ats-section-title {
+            font-size: calc(11px * var(--font-scale));
+            font-weight: 800;
+            color: #000000;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            border-bottom: 1px solid #9ca3af;
+            padding-bottom: 2px;
+            margin-bottom: 6px;
+        }
+
+        .ats-summary {
+            font-size: calc(9.6px * var(--font-scale));
+            color: #1f2937;
+            line-height: 1.48;
+            text-align: left;
+        }
+
+        .ats-exp-item {
+            margin-bottom: 10px;
+        }
+
+            .ats-exp-item:last-child {
+                margin-bottom: 2px;
+            }
+
+        .ats-exp-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .ats-exp-title {
+            font-size: calc(10.2px * var(--font-scale));
+            font-weight: 700;
+            color: #000000;
+        }
+
+        .ats-exp-meta {
+            font-size: calc(9px * var(--font-scale));
+            font-weight: 600;
+            color: #4b5563;
+            white-space: nowrap;
+        }
+
+        .ats-bullets {
+            list-style-type: disc;
+            padding-left: 16px;
+            margin-top: 3px;
+        }
+
+            .ats-bullets li {
+                font-size: calc(9.5px * var(--font-scale));
+                color: #1f2937;
+                margin-bottom: 2px;
+                line-height: 1.42;
+            }
+
+        .ats-squad-block {
+            margin-top: 5px;
+            padding-left: 8px;
+            border-left: 2px solid #d1d5db;
+        }
+
+        .ats-squad-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 10px;
+            font-size: calc(9.4px * var(--font-scale));
+            font-weight: 700;
+            color: #111827;
+        }
+
+        .ats-squad-period {
+            font-size: calc(8.8px * var(--font-scale));
+            font-weight: 600;
+            color: #4b5563;
+            white-space: nowrap;
+        }
+
+        .ats-techs {
+            font-size: calc(8.9px * var(--font-scale));
+            color: #374151;
+            margin-top: 3px;
+        }
+
+        .ats-skills-text {
+            font-size: calc(9.5px * var(--font-scale));
+            color: #1f2937;
+            line-height: 1.5;
+        }
+
+        .ats-edu-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 12px;
+            margin-bottom: 4px;
+            font-size: calc(9.5px * var(--font-scale));
+        }
+
+        .ats-edu-main {
+            color: #111827;
+        }
+
+            .ats-edu-main a {
+                color: #111827;
+                text-decoration: none;
+            }
+
+                .ats-edu-main a:hover {
+                    text-decoration: underline;
+                }
+
+        .ats-edu-year {
+            font-size: calc(9px * var(--font-scale));
+            color: #4b5563;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .ats-empty-notice {
+            color: #6b7280;
+            font-style: italic;
+            padding: 24px 0;
+            text-align: center;
+        }
+
+        /* ======================================================= */
+        /* REGRAS DE IMPRESSÃO NATIVA DO NAVEGADOR                 */
+        /* ======================================================= */
         @media print {
             *, *::before, *::after {
                 -webkit-print-color-adjust: exact !important;
@@ -1220,11 +1498,53 @@
                 padding: 0 !important;
                 margin: 0 !important;
                 display: block !important;
+                width: 100% !important;
+            }
+
+            body:not(.ats-mode) {
                 width: var(--page-w) !important;
             }
 
+            /* MODO ATS NA IMPRESSÃO */
+            body.ats-mode .print-sidebar-bg,
+            body.ats-mode .print-layout-table,
+            body.ats-mode .ats-preview-banner {
+                display: none !important;
+            }
+
+            body.ats-mode #atsView {
+                display: block !important;
+                width: 100% !important;
+                min-height: 0 !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                box-shadow: none !important;
+                background: #ffffff !important;
+            }
+
+            .ats-section-title,
+            .ats-exp-header,
+            .ats-squad-header {
+                break-after: avoid !important;
+                page-break-after: avoid !important;
+            }
+
+            .ats-header,
+            .ats-edu-row,
+            .ats-squad-block,
+            .ats-exp-item:not(:has(.ats-squad-block)) {
+                break-inside: avoid !important;
+                page-break-inside: avoid !important;
+            }
+
+            .ats-exp-item:has(.ats-squad-block) {
+                break-inside: auto !important;
+                page-break-inside: auto !important;
+            }
+
+            /* MODO VISUAL NA IMPRESSÃO */
             /* Camada fixa que pinta a coluna esquerda em todas as páginas impressas */
-            .print-sidebar-bg {
+            body:not(.ats-mode) .print-sidebar-bg {
                 display: block !important;
                 position: fixed !important;
                 top: 0 !important;
@@ -1237,7 +1557,7 @@
             }
 
             /* Tabela estrutural invisível na tela para garantir margem superior/inferior em TODAS as folhas */
-            .print-layout-table {
+            body:not(.ats-mode) .print-layout-table {
                 display: table !important;
                 width: var(--page-w) !important;
                 border-collapse: collapse !important;
@@ -1245,29 +1565,29 @@
                 z-index: 1 !important;
             }
 
-            .print-layout-thead {
+            body:not(.ats-mode) .print-layout-thead {
                 display: table-header-group !important;
             }
 
-            .print-layout-tfoot {
+            body:not(.ats-mode) .print-layout-tfoot {
                 display: table-footer-group !important;
             }
 
-            .print-layout-tbody {
+            body:not(.ats-mode) .print-layout-tbody {
                 display: table-row-group !important;
             }
 
-            .print-layout-tr {
+            body:not(.ats-mode) .print-layout-tr {
                 display: table-row !important;
             }
 
-            .print-layout-td {
+            body:not(.ats-mode) .print-layout-td {
                 display: table-cell !important;
                 padding: 0 !important;
                 vertical-align: top !important;
             }
 
-            .print-spacer-cell {
+            body:not(.ats-mode) .print-spacer-cell {
                 height: 8mm !important;
                 padding: 0 !important;
                 border: none !important;
@@ -1415,13 +1735,22 @@
 </head>
 <body class="font-inter">
 
-    <!-- Fundo fixo da barra lateral para impressão contínua em todas as folhas -->
+    <!-- Fundo fixo da barra lateral para impressão contínua em todas as folhas (Modo Visual) -->
     <div class="print-sidebar-bg" aria-hidden="true"></div>
 
     <!-- HEADER COM FERRAMENTAS UNIFICADAS -->
     <header class="top-toolbar">
-        <!-- Seletor de Cores Único com Color Picker -->
+        <!-- Seletor de Modo (Visual / ATS) -->
         <div class="toolbar-group">
+            <span class="toolbar-label">Modo:</span>
+            <div class="mode-switch" role="group" aria-label="Alternar formato do currículo">
+                <button type="button" class="mode-btn active" id="modeVisualBtn" onclick="setLayoutMode('visual')">Visual</button>
+                <button type="button" class="mode-btn" id="modeAtsBtn" onclick="setLayoutMode('ats')">ATS</button>
+            </div>
+        </div>
+
+        <!-- Seletor de Cores Único com Color Picker -->
+        <div class="toolbar-group" id="toolbarColorGroup">
             <span class="toolbar-label">Cor:</span>
             <div class="theme-picker-wrapper">
                 <input type="color" id="themeColorPicker" value="#172652" oninput="applyCustomThemeColor(this.value)" onchange="applyCustomThemeColor(this.value)">
@@ -1489,7 +1818,15 @@
     <input type="file" id="photoFileInput" accept="image/*" style="display: none;">
     <input type="file" id="logoFileInput" accept="image/*" style="display: none;">
 
-    <!-- TABELA ESTRUTURAL DE IMPRESSÃO (INVISÍVEL NA TELA) -->
+    <!-- AVISO E VISUALIZAÇÃO DO MODO ATS -->
+    <div class="ats-preview-banner">
+        <span><strong>Modo ATS ativo:</strong> 1 coluna sem ícones, foto ou gráficos. Pressione <strong>Ctrl + P</strong> para gerar o PDF ATS.</span>
+        <button type="button" class="ats-back-btn" onclick="setLayoutMode('visual')">Voltar ao Visual para editar</button>
+    </div>
+
+    <main id="atsView" aria-label="Visualização do currículo em formato ATS"></main>
+
+    <!-- TABELA ESTRUTURAL DE IMPRESSÃO DO MODO VISUAL (INVISÍVEL NA TELA) -->
     <table class="print-layout-table" role="presentation">
         <thead class="print-layout-thead" aria-hidden="true">
             <tr class="print-layout-tr">
@@ -1725,7 +2062,7 @@
         }
 
         // =======================================================
-        // 2. LIMPEZA ESTRUTURAL E SALVAMENTO AUTOMÁTICO
+        // 2. LIMPEZA ESTRUTURAL, MODO ATS E SALVAMENTO AUTOMÁTICO
         // =======================================================
         const STORAGE_KEY_HTML = 'curriculo_clean_html_v23';
         const STORAGE_KEY_CUSTOM_COLOR = 'curriculo_clean_color_v23';
@@ -1736,6 +2073,9 @@
         const STORAGE_KEY_LOGO_INVERT = 'curriculo_clean_logoinvert_v23';
         const STORAGE_KEY_PHOTO_URL = 'curriculo_clean_photourl_v23';
         const STORAGE_KEY_LOGO_URL = 'curriculo_clean_logourl_v23';
+        const STORAGE_KEY_LAYOUT_MODE = 'curriculo_clean_layout_mode_v23';
+
+        let currentLayoutMode = 'visual';
 
         function stripInlineFontSizes(rootEl) {
             if (!rootEl) return;
@@ -1770,7 +2110,478 @@
             });
         }
 
+        function extractNodeTextLines(el) {
+            if (!el) return [];
+            const clone = el.cloneNode(true);
+            clone.querySelectorAll('br').forEach(br => br.replaceWith('\n'));
+            clone.querySelectorAll('div, p, li').forEach(block => {
+                block.prepend('\n');
+                block.append('\n');
+            });
+            return clone.textContent
+                .replace(/\u00A0/g, ' ')
+                .split('\n')
+                .map(line => line.replace(/\s+/g, ' ').trim())
+                .filter(Boolean);
+        }
+
+        function extractSingleLine(el) {
+            return extractNodeTextLines(el).join(' ').trim();
+        }
+
+        function appendSeparatedLinks(container, items, separator) {
+            items.forEach((item, index) => {
+                if (index > 0) {
+                    container.appendChild(document.createTextNode(separator));
+                }
+                if (item.href && item.href !== '#') {
+                    const a = document.createElement('a');
+                    a.href = item.href;
+                    a.target = '_blank';
+                    a.rel = 'noopener noreferrer';
+                    a.textContent = item.text;
+                    container.appendChild(a);
+                } else {
+                    container.appendChild(document.createTextNode(item.text));
+                }
+            });
+        }
+
+        function renderAtsView() {
+            const atsView = document.getElementById('atsView');
+            const cvWrapper = document.getElementById('cvWrapper');
+            if (!atsView || !cvWrapper) return;
+
+            sanitizeCvDom();
+            atsView.innerHTML = '';
+
+            const name = extractSingleLine(cvWrapper.querySelector('#candidateName'));
+            const role = extractSingleLine(cvWrapper.querySelector('.candidate-role'));
+
+            const contactItems = [];
+            cvWrapper.querySelectorAll('#contactContainer .contact-item').forEach(item => {
+                const field = item.querySelector('a, span');
+                const text = extractSingleLine(field);
+                if (!text) return;
+                const href = field && field.tagName === 'A' ? (field.getAttribute('href') || '') : '';
+                const type = item.dataset.type || 'text';
+                let display = text;
+                if (type === 'whatsapp') display = `WhatsApp: ${text}`;
+                else if (type === 'phone') display = `Tel: ${text}`;
+                contactItems.push({ text: display, href: href });
+            });
+
+            const linkItems = [];
+            cvWrapper.querySelectorAll('#linksContainer .contact-item').forEach(item => {
+                const field = item.querySelector('a, span');
+                const text = extractSingleLine(field);
+                if (!text) return;
+                const href = field && field.tagName === 'A' ? (field.getAttribute('href') || '') : '';
+                linkItems.push({ text: text, href: href });
+            });
+
+            const aboutEl = cvWrapper.querySelector('.about-text');
+            const aboutLines = extractNodeTextLines(aboutEl);
+            const aboutTitleEl = cvWrapper.querySelector('.section-title:has(+ .about-text)');
+            const aboutTitle = extractSingleLine(aboutTitleEl) || 'SOBRE MIM';
+
+            const expTitle = extractSingleLine(cvWrapper.querySelector('#sec-exp .section-title')) || 'EXPERIÊNCIA PROFISSIONAL';
+            const expItems = Array.from(cvWrapper.querySelectorAll('#expContainer .timeline-item')).map(item => {
+                const company = extractSingleLine(item.querySelector('.company-name'));
+                const meta = extractNodeTextLines(item.querySelector('.job-meta')).join(' | ');
+                const techs = extractSingleLine(item.querySelector('.job-techs'));
+                const jobRole = extractSingleLine(item.querySelector('.job-role'));
+
+                const mainBullets = [];
+                const mainBulletsList = item.querySelector('.main-bullets');
+                if (mainBulletsList && mainBulletsList.style.display !== 'none') {
+                    mainBulletsList.querySelectorAll('li').forEach(li => {
+                        extractNodeTextLines(li).forEach(line => mainBullets.push(line));
+                    });
+                }
+
+                const squads = [];
+                item.querySelectorAll('.squads-container .squad-block').forEach(sq => {
+                    const client = extractSingleLine(sq.querySelector('.client-badge'));
+                    const period = extractSingleLine(sq.querySelector('.squad-period'));
+                    const bullets = [];
+                    sq.querySelectorAll('.job-bullets li').forEach(li => {
+                        extractNodeTextLines(li).forEach(line => bullets.push(line));
+                    });
+                    if (client || period || bullets.length > 0) {
+                        squads.push({ client, period, bullets });
+                    }
+                });
+
+                return { company, meta, techs, jobRole, mainBullets, squads };
+            }).filter(exp => exp.company || exp.jobRole || exp.mainBullets.length > 0 || exp.squads.length > 0);
+
+            const hardTitle = extractSingleLine(cvWrapper.querySelector('#sec-hard-skills .sidebar-title')) || 'HARD SKILLS';
+            const hardSkills = Array.from(cvWrapper.querySelectorAll('#skillsContainer .skill-item .skill-name'))
+                .map(el => extractSingleLine(el))
+                .filter(Boolean);
+
+            const softTitle = extractSingleLine(cvWrapper.querySelector('#sec-soft-skills .sidebar-title')) || 'SOFT SKILLS';
+            const softSkills = Array.from(cvWrapper.querySelectorAll('#softSkillsContainer .soft-skill-tag span'))
+                .map(el => extractSingleLine(el))
+                .filter(Boolean);
+
+            const eduTitle = extractSingleLine(cvWrapper.querySelector('#sec-edu .section-title')) || 'FORMAÇÃO';
+            const eduItems = Array.from(cvWrapper.querySelectorAll('#eduContainer .grid-row')).map(row => {
+                const inst = extractSingleLine(row.querySelector('.inst-title'));
+                const year = extractSingleLine(row.querySelector('.inst-year'));
+                const courseEl = row.querySelector('.cert-link');
+                const course = extractSingleLine(courseEl);
+                const href = courseEl ? (courseEl.getAttribute('href') || '') : '';
+                return { inst, year, title: course, href };
+            }).filter(item => item.inst || item.title);
+
+            const certTitle = extractSingleLine(cvWrapper.querySelector('#sec-cert .section-title')) || 'CERTIFICAÇÕES';
+            const certItems = Array.from(cvWrapper.querySelectorAll('#certContainer .grid-row')).map(row => {
+                const issuer = extractSingleLine(row.querySelector('.inst-title'));
+                const year = extractSingleLine(row.querySelector('.inst-year'));
+                const certEl = row.querySelector('.cert-link');
+                const title = extractSingleLine(certEl);
+                const href = certEl ? (certEl.getAttribute('href') || '') : '';
+                return { inst: issuer, year, title, href };
+            }).filter(item => item.inst || item.title);
+
+            const hasAnyContent = name || role || contactItems.length || linkItems.length ||
+                aboutLines.length || expItems.length || hardSkills.length || softSkills.length ||
+                eduItems.length || certItems.length;
+
+            if (!hasAnyContent) {
+                const emptyNotice = document.createElement('p');
+                emptyNotice.className = 'ats-empty-notice';
+                emptyNotice.textContent = 'Seu currículo ainda está vazio. Volte para o Modo Visual ou importe um JSON para visualizar a versão ATS.';
+                atsView.appendChild(emptyNotice);
+                return;
+            }
+
+            // 1. Cabeçalho ATS
+            if (name || role || contactItems.length || linkItems.length) {
+                const header = document.createElement('header');
+                header.className = 'ats-header';
+
+                if (name) {
+                    const h1 = document.createElement('h1');
+                    h1.className = 'ats-name';
+                    h1.textContent = name;
+                    header.appendChild(h1);
+                }
+
+                if (role) {
+                    const roleP = document.createElement('p');
+                    roleP.className = 'ats-role';
+                    roleP.textContent = role;
+                    header.appendChild(roleP);
+                }
+
+                if (contactItems.length > 0) {
+                    const contactLine = document.createElement('p');
+                    contactLine.className = 'ats-meta-line';
+                    appendSeparatedLinks(contactLine, contactItems, ' | ');
+                    header.appendChild(contactLine);
+                }
+
+                if (linkItems.length > 0) {
+                    const linksLine = document.createElement('p');
+                    linksLine.className = 'ats-meta-line';
+                    appendSeparatedLinks(linksLine, linkItems, ' | ');
+                    header.appendChild(linksLine);
+                }
+
+                atsView.appendChild(header);
+            }
+
+            // 2. Sobre Mim
+            if (aboutLines.length > 0) {
+                const sec = document.createElement('section');
+                sec.className = 'ats-section';
+
+                const h2 = document.createElement('h2');
+                h2.className = 'ats-section-title';
+                h2.textContent = aboutTitle;
+                sec.appendChild(h2);
+
+                aboutLines.forEach(line => {
+                    const p = document.createElement('p');
+                    p.className = 'ats-summary';
+                    p.textContent = line;
+                    sec.appendChild(p);
+                });
+
+                atsView.appendChild(sec);
+            }
+
+            // 3. Experiência Profissional
+            if (expItems.length > 0) {
+                const sec = document.createElement('section');
+                sec.className = 'ats-section';
+
+                const h2 = document.createElement('h2');
+                h2.className = 'ats-section-title';
+                h2.textContent = expTitle;
+                sec.appendChild(h2);
+
+                expItems.forEach(exp => {
+                    const itemDiv = document.createElement('article');
+                    itemDiv.className = 'ats-exp-item';
+
+                    const expHeader = document.createElement('div');
+                    expHeader.className = 'ats-exp-header';
+
+                    const titleEl = document.createElement('h3');
+                    titleEl.className = 'ats-exp-title';
+                    const titleParts = [exp.jobRole, exp.company].filter(Boolean);
+                    titleEl.textContent = titleParts.join(' — ');
+                    expHeader.appendChild(titleEl);
+
+                    if (exp.meta) {
+                        const metaEl = document.createElement('span');
+                        metaEl.className = 'ats-exp-meta';
+                        metaEl.textContent = exp.meta;
+                        expHeader.appendChild(metaEl);
+                    }
+
+                    itemDiv.appendChild(expHeader);
+
+                    if (exp.mainBullets.length > 0) {
+                        const ul = document.createElement('ul');
+                        ul.className = 'ats-bullets';
+                        exp.mainBullets.forEach(txt => {
+                            const li = document.createElement('li');
+                            li.textContent = txt;
+                            ul.appendChild(li);
+                        });
+                        itemDiv.appendChild(ul);
+                    }
+
+                    exp.squads.forEach(sq => {
+                        const sqDiv = document.createElement('div');
+                        sqDiv.className = 'ats-squad-block';
+
+                        if (sq.client || sq.period) {
+                            const sqHeader = document.createElement('div');
+                            sqHeader.className = 'ats-squad-header';
+
+                            const clientSpan = document.createElement('span');
+                            clientSpan.textContent = sq.client || 'Projeto';
+                            sqHeader.appendChild(clientSpan);
+
+                            if (sq.period) {
+                                const periodSpan = document.createElement('span');
+                                periodSpan.className = 'ats-squad-period';
+                                periodSpan.textContent = sq.period;
+                                sqHeader.appendChild(periodSpan);
+                            }
+
+                            sqDiv.appendChild(sqHeader);
+                        }
+
+                        if (sq.bullets.length > 0) {
+                            const ul = document.createElement('ul');
+                            ul.className = 'ats-bullets';
+                            sq.bullets.forEach(txt => {
+                                const li = document.createElement('li');
+                                li.textContent = txt;
+                                ul.appendChild(li);
+                            });
+                            sqDiv.appendChild(ul);
+                        }
+
+                        itemDiv.appendChild(sqDiv);
+                    });
+
+                    if (exp.techs) {
+                        const techP = document.createElement('p');
+                        techP.className = 'ats-techs';
+                        const strong = document.createElement('strong');
+                        strong.textContent = 'Tecnologias: ';
+                        techP.appendChild(strong);
+                        techP.appendChild(document.createTextNode(exp.techs));
+                        itemDiv.appendChild(techP);
+                    }
+
+                    sec.appendChild(itemDiv);
+                });
+
+                atsView.appendChild(sec);
+            }
+
+            // 4. Hard Skills (listadas em texto limpo)
+            if (hardSkills.length > 0) {
+                const sec = document.createElement('section');
+                sec.className = 'ats-section';
+
+                const h2 = document.createElement('h2');
+                h2.className = 'ats-section-title';
+                h2.textContent = hardTitle;
+                sec.appendChild(h2);
+
+                const p = document.createElement('p');
+                p.className = 'ats-skills-text';
+                p.textContent = hardSkills.join(' • ');
+                sec.appendChild(p);
+
+                atsView.appendChild(sec);
+            }
+
+            // 5. Soft Skills (listadas em texto limpo)
+            if (softSkills.length > 0) {
+                const sec = document.createElement('section');
+                sec.className = 'ats-section';
+
+                const h2 = document.createElement('h2');
+                h2.className = 'ats-section-title';
+                h2.textContent = softTitle;
+                sec.appendChild(h2);
+
+                const p = document.createElement('p');
+                p.className = 'ats-skills-text';
+                p.textContent = softSkills.join(' • ');
+                sec.appendChild(p);
+
+                atsView.appendChild(sec);
+            }
+
+            // 6. Formação
+            if (eduItems.length > 0) {
+                const sec = document.createElement('section');
+                sec.className = 'ats-section';
+
+                const h2 = document.createElement('h2');
+                h2.className = 'ats-section-title';
+                h2.textContent = eduTitle;
+                sec.appendChild(h2);
+
+                eduItems.forEach(item => {
+                    const row = document.createElement('div');
+                    row.className = 'ats-edu-row';
+
+                    const mainSpan = document.createElement('span');
+                    mainSpan.className = 'ats-edu-main';
+
+                    const strong = document.createElement('strong');
+                    strong.textContent = item.title || item.inst;
+                    if (item.href && item.href !== '#') {
+                        const a = document.createElement('a');
+                        a.href = item.href;
+                        a.target = '_blank';
+                        a.rel = 'noopener noreferrer';
+                        a.appendChild(strong);
+                        mainSpan.appendChild(a);
+                    } else {
+                        mainSpan.appendChild(strong);
+                    }
+
+                    if (item.title && item.inst) {
+                        mainSpan.appendChild(document.createTextNode(` — ${item.inst}`));
+                    }
+
+                    row.appendChild(mainSpan);
+
+                    if (item.year) {
+                        const yearSpan = document.createElement('span');
+                        yearSpan.className = 'ats-edu-year';
+                        yearSpan.textContent = item.year;
+                        row.appendChild(yearSpan);
+                    }
+
+                    sec.appendChild(row);
+                });
+
+                atsView.appendChild(sec);
+            }
+
+            // 7. Certificações
+            if (certItems.length > 0) {
+                const sec = document.createElement('section');
+                sec.className = 'ats-section';
+
+                const h2 = document.createElement('h2');
+                h2.className = 'ats-section-title';
+                h2.textContent = certTitle;
+                sec.appendChild(h2);
+
+                certItems.forEach(item => {
+                    const row = document.createElement('div');
+                    row.className = 'ats-edu-row';
+
+                    const mainSpan = document.createElement('span');
+                    mainSpan.className = 'ats-edu-main';
+
+                    const strong = document.createElement('strong');
+                    strong.textContent = item.title || item.inst;
+                    if (item.href && item.href !== '#') {
+                        const a = document.createElement('a');
+                        a.href = item.href;
+                        a.target = '_blank';
+                        a.rel = 'noopener noreferrer';
+                        a.appendChild(strong);
+                        mainSpan.appendChild(a);
+                    } else {
+                        mainSpan.appendChild(strong);
+                    }
+
+                    if (item.title && item.inst) {
+                        mainSpan.appendChild(document.createTextNode(` — ${item.inst}`));
+                    }
+
+                    row.appendChild(mainSpan);
+
+                    if (item.year) {
+                        const yearSpan = document.createElement('span');
+                        yearSpan.className = 'ats-edu-year';
+                        yearSpan.textContent = item.year;
+                        row.appendChild(yearSpan);
+                    }
+
+                    sec.appendChild(row);
+                });
+
+                atsView.appendChild(sec);
+            }
+        }
+
+        function setLayoutMode(mode) {
+            currentLayoutMode = mode === 'ats' ? 'ats' : 'visual';
+            const isAts = currentLayoutMode === 'ats';
+
+            document.body.classList.toggle('ats-mode', isAts);
+
+            const visualBtn = document.getElementById('modeVisualBtn');
+            const atsBtn = document.getElementById('modeAtsBtn');
+            if (visualBtn) visualBtn.classList.toggle('active', !isAts);
+            if (atsBtn) atsBtn.classList.toggle('active', isAts);
+
+            const pageStyleEl = document.getElementById('dynamicPrintPageStyle');
+            if (pageStyleEl) {
+                pageStyleEl.textContent = isAts
+                    ? '@page { size: A4; margin: 14mm 16mm; }'
+                    : '@page { size: A4; margin: 0; }';
+            }
+
+            if (isAts) {
+                renderAtsView();
+            } else {
+                if (localStorage.getItem(STORAGE_KEY_NOPHOTO) === 'true') {
+                    document.getElementById('restorePhotoBtn').style.display = 'flex';
+                }
+                if (localStorage.getItem(STORAGE_KEY_NOLOGO) === 'true') {
+                    document.getElementById('restoreLogoBtn').style.display = 'flex';
+                }
+            }
+
+            localStorage.setItem(STORAGE_KEY_LAYOUT_MODE, currentLayoutMode);
+        }
+
         function updatePrintEmptyStates() {
+            if (currentLayoutMode === 'ats') {
+                renderAtsView();
+                return;
+            }
+
             sanitizeCvDom();
 
             const hardSkillsSec = document.getElementById('sec-hard-skills');
@@ -2056,6 +2867,9 @@
                     }
 
                     initInteractiveEvents();
+                    if (currentLayoutMode === 'ats') {
+                        renderAtsView();
+                    }
                     triggerAutoSave();
                     alert('Currículo importado com sucesso!');
                 } catch (err) {
@@ -2080,6 +2894,7 @@
                 localStorage.removeItem(STORAGE_KEY_LOGO_INVERT);
                 localStorage.removeItem(STORAGE_KEY_PHOTO_URL);
                 localStorage.removeItem(STORAGE_KEY_LOGO_URL);
+                localStorage.removeItem(STORAGE_KEY_LAYOUT_MODE);
                 location.reload();
             }
         }
@@ -2112,7 +2927,7 @@
         const CONTACT_CONFIG = {
             email: { icon: 'fa-solid fa-envelope', placeholder: 'seusuario@email.com', type: 'email' },
             whatsapp: { icon: 'fa-brands fa-whatsapp', placeholder: '(00) 00000-0000', type: 'whatsapp' },
-            phone: { icon: 'fa-solid fa-phone', placeholder: '(00) 00000-0000', type: 'phone' },
+            phone: { icon: 'fa-solid fa-phone', placeholder: '(00) 0000-0000', type: 'phone' },
             address: { icon: 'fa-solid fa-location-dot', placeholder: 'Sua Cidade - UF, Brasil', type: 'address' },
             personal: { icon: 'fa-solid fa-id-card', placeholder: 'Brasileiro(a), Solteiro(a), 30 anos', type: 'text' },
             workmode: { icon: 'fa-solid fa-briefcase', placeholder: 'Remoto / Híbrido / PJ ou CLT', type: 'text' },
@@ -2687,6 +3502,9 @@
             }
 
             initInteractiveEvents();
+
+            const savedMode = localStorage.getItem(STORAGE_KEY_LAYOUT_MODE);
+            setLayoutMode(savedMode === 'ats' ? 'ats' : 'visual');
         });
     </script>
 </body>
