@@ -16,7 +16,7 @@ const CONFIG = {
 const TRANSLATIONS = {
   pt: {
     "meta.title": "Ronei Costa Soares — Software Engineer",
-    "meta.description": "Ronei Costa Soares — Engenheiro de Software focado em .NET 8, C#, Microsserviços, Azure e IA.",
+    "meta.description": "Ronei Costa Soares — Software Engineer · .NET, Cloud, Microservices & AI.",
 
     "nav.menu": "Menu",
     "nav.close": "Fechar",
@@ -30,12 +30,10 @@ const TRANSLATIONS = {
     "hero.kicker": "Borda da Mata, BR · UTC-3",
     "hero.role": "Software Engineer · .NET & Cloud",
     "hero.summary": "Engenheiro de software focado em back-end, microsserviços, mensageria e cloud.",
-    "hero.personalNote": "Fora do código, também sou músico.",
     "hero.resume": "Currículo",
     "hero.photoAlt": "Retrato de Ronei Costa Soares",
 
     "skills.title": "Competências",
-    "skills.subtitle": "Stack técnica, habilidades interpessoais e princípios de engenharia.",
     "skills.hard.title": "Hard Skills",
     "skills.hard.backend": "Back-end & APIs",
     "skills.hard.cloud": "Cloud, DevOps & Mensageria",
@@ -45,17 +43,10 @@ const TRANSLATIONS = {
     "skills.principles.title": "Principles",
 
     "cert.title": "Certificações",
-    "cert.subtitle": "Credenciais oficiais com código e link direto de verificação.",
-    "cert.verify": "Verificar",
-    "cert.number": "Nº",
     "cert.anthropic.date": "Dez 2026 — 2027",
     "cert.az900.date": "Abr 2025",
 
     "edu.title": "Formação & Cursos",
-    "edu.subtitle": "Base acadêmica e cursos complementares em tecnologia.",
-    "edu.code": "Código",
-    "edu.diploma": "Diploma digital",
-    "edu.certificate": "Certificado",
     "edu.unip.title": "Análise e Desenvolvimento de Sistemas",
     "edu.people.title": "Programação em C#",
     "edu.monitor.title": "Técnico em Informática",
@@ -67,15 +58,13 @@ const TRANSLATIONS = {
     "modal.defaultMail": "Aplicativo de e-mail padrão",
     "modal.copyEmail": "Copiar endereço de e-mail",
 
-    "common.copy": "Copiar",
     "common.location": "Borda da Mata, MG · Brasil (UTC-3)",
-    "toast.copiedId": "Código copiado!",
     "toast.copiedEmail": "E-mail copiado!",
   },
 
   en: {
     "meta.title": "Ronei Costa Soares — Software Engineer",
-    "meta.description": "Ronei Costa Soares — Software Engineer focused on .NET 8, C#, Microservices, Azure, and AI.",
+    "meta.description": "Ronei Costa Soares — Software Engineer · .NET, Cloud, Microservices & AI.",
 
     "nav.menu": "Menu",
     "nav.close": "Close",
@@ -88,13 +77,11 @@ const TRANSLATIONS = {
 
     "hero.kicker": "Borda da Mata, BR · UTC-3",
     "hero.role": "Software Engineer · .NET & Cloud",
-    "hero.summary": "Software engineer focused on back-end, microservices, messaging and cloud.",
-    "hero.personalNote": "Outside of code, I'm also a musician.",
+    "hero.summary": "Software engineer focused on back-end, microservices, messaging, and cloud.",
     "hero.resume": "Resume",
     "hero.photoAlt": "Portrait of Ronei Costa Soares",
 
     "skills.title": "Skills",
-    "skills.subtitle": "Technical stack, interpersonal strengths, and engineering principles.",
     "skills.hard.title": "Hard Skills",
     "skills.hard.backend": "Back-end & APIs",
     "skills.hard.cloud": "Cloud, DevOps & Messaging",
@@ -104,17 +91,10 @@ const TRANSLATIONS = {
     "skills.principles.title": "Principles",
 
     "cert.title": "Certifications",
-    "cert.subtitle": "Official credentials with verification IDs and direct links.",
-    "cert.verify": "Verify",
-    "cert.number": "No.",
     "cert.anthropic.date": "Dec 2026 — 2027",
     "cert.az900.date": "Apr 2025",
 
     "edu.title": "Education & Courses",
-    "edu.subtitle": "Academic background and complementary technology courses.",
-    "edu.code": "Code",
-    "edu.diploma": "Digital diploma",
-    "edu.certificate": "Certificate",
     "edu.unip.title": "Systems Analysis and Development (Associate Degree)",
     "edu.people.title": "C# Programming",
     "edu.monitor.title": "IT Technical Diploma",
@@ -126,9 +106,7 @@ const TRANSLATIONS = {
     "modal.defaultMail": "Default email app",
     "modal.copyEmail": "Copy email address",
 
-    "common.copy": "Copy",
     "common.location": "Borda da Mata, MG · Brazil (UTC-3)",
-    "toast.copiedId": "Credential ID copied!",
     "toast.copiedEmail": "Email copied!",
   },
 };
@@ -301,7 +279,7 @@ function showToast(msg) {
   toastTimer = setTimeout(() => toast.classList.remove("show"), 2200);
 }
 
-async function copyText(text, type = "id") {
+async function copyText(text) {
   try {
     await navigator.clipboard.writeText(text);
   } catch {
@@ -312,8 +290,7 @@ async function copyText(text, type = "id") {
     document.execCommand("copy");
     tmp.remove();
   }
-  const key = type === "email" ? "toast.copiedEmail" : "toast.copiedId";
-  showToast(TRANSLATIONS[currentLang][key]);
+  showToast(TRANSLATIONS[currentLang]["toast.copiedEmail"]);
 }
 
 /* =========================================================
@@ -341,9 +318,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   document.querySelectorAll("[data-copy]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      copyText(btn.dataset.copy, btn.dataset.copyType || "id");
-    });
+    btn.addEventListener("click", () => copyText(btn.dataset.copy));
   });
 
   // Reveal suave ao rolar
