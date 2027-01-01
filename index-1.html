@@ -27,12 +27,11 @@
 </head>
 
 <body>
-  <!-- Header (mesma cor do rodapé: #18242E) -->
+  <!-- Header -->
   <header class="topbar" id="top">
     <div class="container topbar-inner">
       <a href="#top" class="wordmark">Ronei C. Soares<span class="dot">.</span></a>
 
-      <!-- Ícones de contato neutralizados (no celular descem para uma faixa visível logo abaixo) -->
       <div class="header-contacts" aria-label="Links de contato">
         <a href="https://github.com/ronei0612" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -58,7 +57,7 @@
       </div>
 
       <div class="topbar-right">
-        <!-- Seletor PT / EN com bandeiras monocromáticas neutras (Portugal / Reino Unido) -->
+        <!-- Seletor PT / EN (Portugal / Reino Unido) -->
         <div class="lang-toggle" role="group" aria-label="Language switcher">
           <button type="button" class="lang-btn" data-lang="pt" aria-pressed="true" title="Português">
             <svg class="flag-svg" width="17" height="12" viewBox="0 0 20 14" aria-hidden="true">
@@ -68,10 +67,8 @@
                 </clipPath>
               </defs>
               <g clip-path="url(#ptFlagClip)">
-                <!-- Faixa esquerda (verde) e direita (vermelho) em tons neutros -->
                 <rect x="0.5" y="0.5" width="7.6" height="13" fill="currentColor" fill-opacity="0.52" />
                 <rect x="8.1" y="0.5" width="11.4" height="13" fill="currentColor" fill-opacity="0.2" />
-                <!-- Esfera armilar / brasão simplificado -->
                 <circle cx="8.1" cy="7" r="2.7" fill="none" stroke="currentColor" stroke-width="0.95" stroke-opacity="0.95" />
                 <rect x="7.1" y="5.6" width="2" height="2.6" rx="0.7" fill="currentColor" fill-opacity="0.95" />
               </g>
@@ -91,10 +88,8 @@
               </defs>
               <g clip-path="url(#ukFlagClip)">
                 <rect x="0.5" y="0.5" width="19" height="13" fill="currentColor" fill-opacity="0.16" />
-                <!-- Diagonais -->
                 <path d="M0 0L20 14M20 0L0 14" stroke="currentColor" stroke-opacity="0.5" stroke-width="2.5" />
                 <path d="M0 0L20 14M20 0L0 14" stroke="currentColor" stroke-opacity="0.9" stroke-width="0.9" />
-                <!-- Cruz central (fundo de recorte + cruz principal) -->
                 <path d="M10 0V14M0 7H20" stroke="#18242E" stroke-width="4.2" />
                 <path d="M10 0V14M0 7H20" stroke="currentColor" stroke-opacity="0.95" stroke-width="2" />
               </g>
@@ -103,6 +98,12 @@
             <span>EN</span>
           </button>
         </div>
+
+        <button type="button" class="menu-trigger" id="menuOpen" aria-expanded="false" aria-controls="menuOverlay">
+          <span class="menu-lines" aria-hidden="true"><span></span><span></span></span>
+          <span class="menu-label" data-i18n="nav.menu">Menu</span>
+        </button>
+      </div>
     </div>
   </header>
 
@@ -118,18 +119,9 @@
       </div>
 
       <nav class="overlay-nav" aria-label="Seções">
-        <a href="#skills" class="overlay-link">
-          <span class="mono overlay-idx">01</span>
-          <span data-i18n="nav.skills">Competências</span>
-        </a>
-        <a href="#certifications" class="overlay-link">
-          <span class="mono overlay-idx">02</span>
-          <span data-i18n="nav.certifications">Certificações</span>
-        </a>
-        <a href="#education" class="overlay-link">
-          <span class="mono overlay-idx">03</span>
-          <span data-i18n="nav.education">Formação</span>
-        </a>
+        <a href="#skills" class="overlay-link" data-i18n="nav.skills">Competências</a>
+        <a href="#certifications" class="overlay-link" data-i18n="nav.certifications">Certificações</a>
+        <a href="#education" class="overlay-link" data-i18n="nav.education">Formação</a>
       </nav>
 
       <div class="menu-overlay-bottom">
@@ -148,7 +140,7 @@
   </div>
 
   <main>
-    <!-- Hero editorial com animação de entrada coreografada -->
+    <!-- Hero -->
     <section class="hero">
       <div class="container hero-stage">
         <p class="hero-kicker mono hero-anim" style="--delay: 0.05s" data-i18n="hero.kicker">
@@ -161,18 +153,15 @@
           <div class="hero-copy">
             <p class="hero-role hero-anim" style="--delay: 0.2s">
               <span class="mono brace">{</span>
-              Software Engineer · <span class="dot">.</span>NET &amp; Cloud
+              <span data-i18n="hero.role">Software Engineer · .NET &amp; Cloud</span>
               <span class="mono brace">}</span>
             </p>
             <h1 class="hero-title hero-anim" style="--delay: 0.32s">Ronei Costa Soares</h1>
             <p class="hero-lead hero-anim" style="--delay: 0.44s" data-i18n="hero.summary">
-              Engenheiro de software focado em back-end, microsserviços, mensageria e cloud .
-            </p>
-            <p class="hero-aside hero-anim" style="--delay: 0.56s" data-i18n="hero.personalNote">
-              Fora do código, também sou músico.
+              Engenheiro de software focado em back-end, microsserviços, mensageria e cloud.
             </p>
 
-            <div class="hero-actions hero-anim" style="--delay: 0.68s">
+            <div class="hero-actions hero-anim" style="--delay: 0.56s">
               <a class="action-primary js-resume-link" href="https://drive.google.com/file/d/1cc8Gv8R4YquhvCYCVejLDkEPmab-4d6m/view" target="_blank" rel="noopener noreferrer">
                 <span data-i18n="hero.resume">Currículo</span>
                 <span class="arrow" aria-hidden="true">↗</span>
@@ -180,14 +169,14 @@
             </div>
           </div>
 
-          <figure class="hero-portrait hero-anim-photo" style="--delay: 0.3s">
+          <figure class="hero-portrait hero-anim-photo" style="--delay: 0.28s">
             <!-- Depois de aprovar, mover para ./assets/profile.webp -->
             <img
               src="https://lh3.googleusercontent.com/pw/AP1GczPck-aBvfsiY-2wAge20snD3gljErz15Aa2D1tYdM7Fi7sIVASItVa3dqBx7B0kX64MCU66A4T971Fo7F9EEOF7wm-WcGe5qmLkI0M3IsJZgWdb6iZNePsTtyAwnZw0BQTgVeBDg0Nch1lW2PvGq-wLfg=w913-h913-s-no-gm?authuser=0"
               alt="Retrato de Ronei Costa Soares"
               data-i18n-alt="hero.photoAlt"
-              width="340"
-              height="390"
+              width="320"
+              height="320"
               loading="eager"
               decoding="async"
             />
@@ -196,23 +185,16 @@
       </div>
     </section>
 
-    <!-- 01 · Competências (3 colunas editoriais abertas) -->
+    <!-- Competências -->
     <section id="skills" class="section">
       <div class="container">
         <div class="section-header reveal">
-          <span class="section-num mono">01</span>
-          <div>
-            <h2 class="section-title" data-i18n="skills.title">Competências</h2>
-            <p class="section-desc" data-i18n="skills.subtitle">
-              Stack técnica, habilidades interpessoais e princípios de engenharia.
-            </p>
-          </div>
+          <h2 class="section-title" data-i18n="skills.title">Competências</h2>
         </div>
 
         <div class="pillars-grid">
           <div class="pillar reveal">
             <div class="pillar-head">
-              <span class="mono pillar-idx">01 /</span>
               <h3 data-i18n="skills.hard.title">Hard Skills</h3>
             </div>
 
@@ -239,7 +221,6 @@
 
           <div class="pillar reveal">
             <div class="pillar-head">
-              <span class="mono pillar-idx">02 /</span>
               <h3 data-i18n="skills.soft.title">Soft Skills</h3>
             </div>
             <ul class="editorial-list" data-i18n-list="skills.soft.items">
@@ -256,7 +237,6 @@
 
           <div class="pillar reveal">
             <div class="pillar-head">
-              <span class="mono pillar-idx">03 /</span>
               <h3 data-i18n="skills.principles.title">Principles</h3>
             </div>
             <ul class="editorial-list" data-i18n-list="skills.principles.items">
@@ -275,145 +255,102 @@
       </div>
     </section>
 
-    <!-- 02 · Certificações -->
+    <!-- Certificações -->
     <section id="certifications" class="section">
       <div class="container">
         <div class="section-header reveal">
-          <span class="section-num mono">02</span>
-          <div>
-            <h2 class="section-title" data-i18n="cert.title">Certificações</h2>
-            <p class="section-desc" data-i18n="cert.subtitle">
-              Credenciais oficiais com código e link direto de verificação.
-            </p>
-          </div>
+          <h2 class="section-title" data-i18n="cert.title">Certificações</h2>
         </div>
 
         <div class="ed-table">
-          <article class="ed-row reveal">
-            <div class="ed-date mono" data-i18n="cert.anthropic.date">Dez 2026 — 2027</div>
-            <div class="ed-main">
-              <h3>Claude Certified Developer - Foundations <span class="ed-dash">—</span> <span class="ed-issuer">Anthropic</span></h3>
-              <div class="ed-meta">
-                <span class="mono">ID</span>
-                <code>57b6a874-a2a6-4bb3-be14-0316103cd876</code>
-                <button type="button" class="copy-inline" data-copy="57b6a874-a2a6-4bb3-be14-0316103cd876" data-i18n="common.copy">Copiar</button>
-              </div>
-            </div>
-            <a class="ed-action" href="https://www.credly.com/badges/57b6a874-a2a6-4bb3-be14-0316103cd876" target="_blank" rel="noopener noreferrer">
-              <span data-i18n="cert.verify">Verificar</span>
-              <span class="arrow" aria-hidden="true">↗</span>
-            </a>
-          </article>
+          <a class="ed-row ed-row-link reveal" href="https://www.credly.com/badges/57b6a874-a2a6-4bb3-be14-0316103cd876" target="_blank" rel="noopener noreferrer" aria-label="Claude Certified Developer - Foundations — Anthropic">
+            <span class="ed-date mono" data-i18n="cert.anthropic.date">Dez 2026 — 2027</span>
+            <span class="ed-main">
+              <span class="ed-title">Claude Certified Developer - Foundations</span>
+              <span class="ed-dash">—</span>
+              <span class="ed-issuer">Anthropic</span>
+            </span>
+            <span class="ed-action" aria-hidden="true">↗</span>
+          </a>
 
-          <article class="ed-row reveal">
-            <div class="ed-date mono" data-i18n="cert.az900.date">Abr 2025</div>
-            <div class="ed-main">
-              <h3>Azure Fundamentals (AZ-900) <span class="ed-dash">—</span> <span class="ed-issuer">Microsoft</span></h3>
-              <div class="ed-meta">
-                <span class="mono">ID</span>
-                <code>EDF5C22520714E6E</code>
-                <button type="button" class="copy-inline" data-copy="EDF5C22520714E6E" data-i18n="common.copy">Copiar</button>
-                <span class="meta-sep">·</span>
-                <span class="mono" data-i18n="cert.number">Nº</span>
-                <code>23B15J-769216</code>
-                <button type="button" class="copy-inline" data-copy="23B15J-769216" data-i18n="common.copy">Copiar</button>
-              </div>
-            </div>
-            <a class="ed-action" href="https://learn.microsoft.com/api/credentials/share/pt-br/RoneiCostaSoares-8326/EDF5C22520714E6E?sharingId=DB9FFFC65B20B09" target="_blank" rel="noopener noreferrer">
-              <span data-i18n="cert.verify">Verificar</span>
-              <span class="arrow" aria-hidden="true">↗</span>
-            </a>
-          </article>
+          <a class="ed-row ed-row-link reveal" href="https://learn.microsoft.com/api/credentials/share/pt-br/RoneiCostaSoares-8326/EDF5C22520714E6E?sharingId=DB9FFFC65B20B09" target="_blank" rel="noopener noreferrer" aria-label="Azure Fundamentals (AZ-900) — Microsoft">
+            <span class="ed-date mono" data-i18n="cert.az900.date">Abr 2025</span>
+            <span class="ed-main">
+              <span class="ed-title">Azure Fundamentals (AZ-900)</span>
+              <span class="ed-dash">—</span>
+              <span class="ed-issuer">Microsoft</span>
+            </span>
+            <span class="ed-action" aria-hidden="true">↗</span>
+          </a>
 
-          <article class="ed-row reveal">
-            <div class="ed-date mono">2024</div>
-            <div class="ed-main">
-              <h3>Foundational C# with Microsoft <span class="ed-dash">—</span> <span class="ed-issuer">freeCodeCamp</span></h3>
-              <div class="ed-meta">
-                <span class="mono">ID</span>
-                <code>fccf7dc31db-ea22-4dda-b189-51a295fa6a2d</code>
-                <button type="button" class="copy-inline" data-copy="fccf7dc31db-ea22-4dda-b189-51a295fa6a2d" data-i18n="common.copy">Copiar</button>
-              </div>
-            </div>
-            <a class="ed-action" href="https://www.freecodecamp.org/certification/fccf7dc31db-ea22-4dda-b189-51a295fa6a2d/foundational-c-sharp-with-microsoft" target="_blank" rel="noopener noreferrer">
-              <span data-i18n="cert.verify">Verificar</span>
-              <span class="arrow" aria-hidden="true">↗</span>
-            </a>
-          </article>
+          <a class="ed-row ed-row-link reveal" href="https://www.freecodecamp.org/certification/fccf7dc31db-ea22-4dda-b189-51a295fa6a2d/foundational-c-sharp-with-microsoft" target="_blank" rel="noopener noreferrer" aria-label="Foundational C# with Microsoft — freeCodeCamp">
+            <span class="ed-date mono">2024</span>
+            <span class="ed-main">
+              <span class="ed-title">Foundational C# with Microsoft</span>
+              <span class="ed-dash">—</span>
+              <span class="ed-issuer">freeCodeCamp</span>
+            </span>
+            <span class="ed-action" aria-hidden="true">↗</span>
+          </a>
 
-          <article class="ed-row reveal">
-            <div class="ed-date mono">2024</div>
-            <div class="ed-main">
-              <h3>Scrum Foundation Professional (SFPC) <span class="ed-dash">—</span> <span class="ed-issuer">CertiProf</span></h3>
-              <div class="ed-meta">
-                <span class="mono">ID</span>
-                <code>0c13577a-7cdd-43bc-ab52-2ef7221e43cd</code>
-                <button type="button" class="copy-inline" data-copy="0c13577a-7cdd-43bc-ab52-2ef7221e43cd" data-i18n="common.copy">Copiar</button>
-              </div>
-            </div>
-            <a class="ed-action" href="https://www.credly.com/badges/0c13577a-7cdd-43bc-ab52-2ef7221e43cd/public_url" target="_blank" rel="noopener noreferrer">
-              <span data-i18n="cert.verify">Verificar</span>
-              <span class="arrow" aria-hidden="true">↗</span>
-            </a>
-          </article>
+          <a class="ed-row ed-row-link reveal" href="https://www.credly.com/badges/0c13577a-7cdd-43bc-ab52-2ef7221e43cd/public_url" target="_blank" rel="noopener noreferrer" aria-label="Scrum Foundation Professional (SFPC) — CertiProf">
+            <span class="ed-date mono">2024</span>
+            <span class="ed-main">
+              <span class="ed-title">Scrum Foundation Professional (SFPC)</span>
+              <span class="ed-dash">—</span>
+              <span class="ed-issuer">CertiProf</span>
+            </span>
+            <span class="ed-action" aria-hidden="true">↗</span>
+          </a>
         </div>
       </div>
     </section>
 
-    <!-- 03 · Formação & Cursos -->
+    <!-- Formação & Cursos -->
     <section id="education" class="section section-edu">
       <div class="container">
         <div class="section-header reveal">
-          <span class="section-num mono">03</span>
-          <div>
-            <h2 class="section-title" data-i18n="edu.title">Formação &amp; Cursos</h2>
-            <p class="section-desc" data-i18n="edu.subtitle">
-              Base acadêmica e cursos complementares em tecnologia.
-            </p>
-          </div>
+          <h2 class="section-title" data-i18n="edu.title">Formação &amp; Cursos</h2>
         </div>
 
         <div class="ed-table">
-          <article class="ed-row reveal">
-            <div class="ed-date mono">2020 — 2022</div>
-            <div class="ed-main">
-              <h3><span data-i18n="edu.unip.title">Análise e Desenvolvimento de Sistemas</span> <span class="ed-dash">—</span> <span class="ed-issuer">UNIP</span></h3>
-              <div class="ed-meta">
-                <span class="mono" data-i18n="edu.code">Código</span>
-                <code>322.322.be912fee6086</code>
-                <button type="button" class="copy-inline" data-copy="322.322.be912fee6086" data-i18n="common.copy">Copiar</button>
-              </div>
-            </div>
-            <a class="ed-action" href="https://www.unip.br/aluno/diploma-digital/?codigo=322.322.be912fee6086" target="_blank" rel="noopener noreferrer">
-              <span data-i18n="edu.diploma">Diploma digital</span>
-              <span class="arrow" aria-hidden="true">↗</span>
-            </a>
-          </article>
+          <a class="ed-row ed-row-link reveal" href="https://www.unip.br/aluno/diploma-digital/?codigo=322.322.be912fee6086" target="_blank" rel="noopener noreferrer" aria-label="Análise e Desenvolvimento de Sistemas — UNIP">
+            <span class="ed-date mono">2020 — 2022</span>
+            <span class="ed-main">
+              <span class="ed-title" data-i18n="edu.unip.title">Análise e Desenvolvimento de Sistemas</span>
+              <span class="ed-dash">—</span>
+              <span class="ed-issuer">UNIP</span>
+            </span>
+            <span class="ed-action" aria-hidden="true">↗</span>
+          </a>
+
+          <a class="ed-row ed-row-link reveal" href="https://drive.google.com/file/d/1s64qyZtPLfTmubf9geer4gYfh0ukyFMz/view?usp=sharing" target="_blank" rel="noopener noreferrer" aria-label="Programação em C# — People">
+            <span class="ed-date mono">2017</span>
+            <span class="ed-main">
+              <span class="ed-title" data-i18n="edu.people.title">Programação em C#</span>
+              <span class="ed-dash">—</span>
+              <span class="ed-issuer">People</span>
+            </span>
+            <span class="ed-action" aria-hidden="true">↗</span>
+          </a>
 
           <article class="ed-row reveal">
-            <div class="ed-date mono">2017</div>
-            <div class="ed-main">
-              <h3><span data-i18n="edu.people.title">Programação em C#</span> <span class="ed-dash">—</span> <span class="ed-issuer">People</span></h3>
-            </div>
-            <a class="ed-action" href="https://drive.google.com/file/d/1s64qyZtPLfTmubf9geer4gYfh0ukyFMz/view?usp=sharing" target="_blank" rel="noopener noreferrer">
-              <span data-i18n="edu.certificate">Certificado</span>
-              <span class="arrow" aria-hidden="true">↗</span>
-            </a>
-          </article>
-
-          <article class="ed-row reveal">
-            <div class="ed-date mono">2015</div>
-            <div class="ed-main">
-              <h3><span data-i18n="edu.monitor.title">Técnico em Informática</span> <span class="ed-dash">—</span> <span class="ed-issuer">Instituto Monitor</span></h3>
-            </div>
+            <span class="ed-date mono">2015</span>
+            <span class="ed-main">
+              <span class="ed-title" data-i18n="edu.monitor.title">Técnico em Informática</span>
+              <span class="ed-dash">—</span>
+              <span class="ed-issuer">Instituto Monitor</span>
+            </span>
             <span class="ed-action ed-action-empty" aria-hidden="true">—</span>
           </article>
 
           <article class="ed-row reveal">
-            <div class="ed-date mono">2013</div>
-            <div class="ed-main">
-              <h3><span data-i18n="edu.bradesco.title">CSS, HTML e Fundamentos de Rede</span> <span class="ed-dash">—</span> <span class="ed-issuer">Fundação Bradesco</span></h3>
-            </div>
+            <span class="ed-date mono">2013</span>
+            <span class="ed-main">
+              <span class="ed-title" data-i18n="edu.bradesco.title">CSS, HTML e Fundamentos de Rede</span>
+              <span class="ed-dash">—</span>
+              <span class="ed-issuer">Fundação Bradesco</span>
+            </span>
             <span class="ed-action ed-action-empty" aria-hidden="true">—</span>
           </article>
         </div>
@@ -421,7 +358,7 @@
     </section>
   </main>
 
-  <!-- Rodapé compacto (mesma cor do header: #18242E) -->
+  <!-- Rodapé compacto -->
   <footer class="site-footer">
     <div class="container footer-inner">
       <p>© <span id="currentYear"></span> Ronei Costa Soares</p>
