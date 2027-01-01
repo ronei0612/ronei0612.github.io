@@ -15,8 +15,8 @@ const CONFIG = {
    ========================================================= */
 const TRANSLATIONS = {
   pt: {
-    "meta.title": "Ronei Costa Soares — Software Engineer",
-    "meta.description": "Ronei Costa Soares — Software Engineer · .NET, Cloud, Microservices & AI.",
+    "meta.title": "Ronei C. Soares — Software Engineer",
+    "meta.description": "Ronei C. Soares — Software Engineer · .NET, Cloud, Microservices & AI.",
 
     "nav.menu": "Menu",
     "nav.close": "Fechar",
@@ -63,8 +63,8 @@ const TRANSLATIONS = {
   },
 
   en: {
-    "meta.title": "Ronei Costa Soares — Software Engineer",
-    "meta.description": "Ronei Costa Soares — Software Engineer · .NET, Cloud, Microservices & AI.",
+    "meta.title": "Ronei C. Soares — Software Engineer",
+    "meta.description": "Ronei C. Soares — Software Engineer · .NET, Cloud, Microservices & AI.",
 
     "nav.menu": "Menu",
     "nav.close": "Close",
