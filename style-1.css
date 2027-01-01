@@ -9,7 +9,6 @@
   --text: #f2efe9;
   --text-muted: #a6b5c2;
   --line: rgba(242, 239, 233, 0.14);
-  --line-strong: #f2efe9;
   --accent: #5cc8e0;
   --display-ghost: rgba(242, 239, 233, 0.06);
   --progress: 0;
@@ -84,7 +83,7 @@ img {
 }
 
 /* =========================================================
-   SUBLINHADO SWEEP (IGUAL AO teste-elementos.html)
+   SUBLINHADO SWEEP (LINKS PRINCIPAIS)
    ========================================================= */
 .link-sweep {
   position: relative;
@@ -393,13 +392,13 @@ img {
 }
 
 /* =========================================================
-   ANIMAÇÕES DE ENTRADA DO HERO (COM BLUR-TO-SHARP)
+   ANIMAÇÕES DE ENTRADA DO HERO (BLUR-TO-SHARP)
    ========================================================= */
 @keyframes heroRise {
   from {
     opacity: 0;
-    transform: translateY(22px);
-    filter: blur(8px);
+    transform: translateY(18px);
+    filter: blur(9px);
   }
   to {
     opacity: 1;
@@ -411,8 +410,8 @@ img {
 @keyframes displayDrift {
   from {
     opacity: 0;
-    transform: translate(-24px, 10px);
-    filter: blur(9px);
+    transform: translate(-20px, 10px);
+    filter: blur(10px);
   }
   to {
     opacity: 1;
@@ -424,8 +423,8 @@ img {
 @keyframes photoSettle {
   from {
     opacity: 0;
-    transform: translateY(20px) scale(0.94);
-    filter: blur(8px);
+    transform: translateY(16px) scale(0.95);
+    filter: blur(9px);
   }
   to {
     opacity: 1;
@@ -439,9 +438,14 @@ img {
   to { transform: scaleX(1); }
 }
 
+@keyframes blinkCursor {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
 .hero-anim {
   opacity: 0;
-  animation: heroRise 0.75s var(--ease) var(--delay, 0s) forwards;
+  animation: heroRise 0.78s var(--ease) var(--delay, 0s) forwards;
 }
 
 .hero-anim-display {
@@ -452,11 +456,11 @@ img {
 
 .hero-anim-photo {
   opacity: 0;
-  animation: photoSettle 0.85s var(--ease) var(--delay, 0.28s) forwards;
+  animation: photoSettle 0.85s var(--ease) var(--delay, 0.26s) forwards;
 }
 
 /* =========================================================
-   HERO EDITORIAL (PEEK DA PRÓXIMA SEÇÃO)
+   HERO EDITORIAL (PEEK + PARALLAX + MOUSE DRIFT + AURA)
    ========================================================= */
 .hero {
   position: relative;
@@ -497,20 +501,30 @@ img {
   color: var(--text-muted);
 }
 
+/* Camada 1: parallax / Camada 2: mouse drift / Camada 3: blur entrance */
 .hero-display {
   margin: 0.45rem 0 0 -0.04em;
   font-size: clamp(3rem, 9.2vw, 7.6rem);
   font-weight: 700;
   letter-spacing: -0.05em;
   line-height: 0.9;
-  color: var(--display-ghost);
   user-select: none;
   pointer-events: none;
   white-space: nowrap;
   will-change: transform, opacity;
 }
 
-.hero-display .dot {
+.hero-display-drift {
+  display: inline-block;
+  transition: transform 0.28s ease-out;
+  will-change: transform;
+}
+
+.hero-display-text {
+  color: var(--display-ghost);
+}
+
+.hero-display-text .dot {
   color: rgba(92, 200, 224, 0.28);
 }
 
@@ -528,8 +542,14 @@ img {
   will-change: transform;
 }
 
+/* Role com digitação e cursor "|" visível apenas enquanto digita */
 .hero-role {
   margin: 0;
+  display: inline-flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.28em;
+  min-height: 1.4em;
   font-size: clamp(1.2rem, 2.2vw, 1.6rem);
   font-weight: 600;
   letter-spacing: -0.015em;
@@ -539,6 +559,25 @@ img {
 .brace {
   color: var(--accent);
   font-weight: 500;
+}
+
+.role-body {
+  display: inline-flex;
+  align-items: baseline;
+}
+
+.role-cursor {
+  display: none;
+  width: 2px;
+  height: 0.95em;
+  background: var(--accent);
+  vertical-align: -0.1em;
+  margin-left: 0.16rem;
+}
+
+.hero-role.is-typing .role-cursor {
+  display: inline-block;
+  animation: blinkCursor 0.85s steps(1) infinite;
 }
 
 .hero-title {
@@ -561,47 +600,81 @@ img {
   margin-top: 2.25rem;
 }
 
-.action-primary {
+/* Botão Currículo Magnético */
+.action-magnetic {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  padding-bottom: 0.35rem;
-  border-bottom: 2px solid var(--line-strong);
+  gap: 0.55rem;
+  padding: 0.72rem 1.35rem;
+  border: 1px solid var(--accent);
+  background: transparent;
+  color: var(--text);
   font-family: "Space Grotesk", sans-serif;
-  font-size: 1.12rem;
+  font-size: 1.05rem;
   font-weight: 600;
   letter-spacing: -0.01em;
   cursor: pointer;
-  transition: color 0.2s ease;
+  transform: translate3d(var(--tx, 0px), var(--ty, 0px), 0);
+  transition:
+    transform 0.22s var(--ease),
+    background-color 0.2s ease,
+    color 0.2s ease;
 }
 
-.action-primary .arrow {
+.action-magnetic .arrow {
   display: inline-block;
-  transition: transform 0.2s ease;
+  transition: transform 0.22s var(--ease);
 }
 
-.action-primary:hover,
-.action-primary:focus-visible {
+.action-magnetic:hover,
+.action-magnetic:focus-visible {
+  background: rgba(92, 200, 224, 0.12);
   color: var(--accent);
+  outline: none;
 }
 
-.action-primary:hover .arrow,
-.action-primary:focus-visible .arrow {
+.action-magnetic:hover .arrow,
+.action-magnetic:focus-visible .arrow {
   transform: translate(3px, -3px);
 }
 
+/* Retrato com Mouse drift + Aura ciano */
 .hero-portrait {
   margin: 0;
   justify-self: end;
   width: min(320px, 100%);
   aspect-ratio: 1 / 1;
-  background: transparent;
-  border: 0;
+  position: relative;
   overflow: visible;
   will-change: transform;
 }
 
-.hero-portrait img {
+.portrait-drift {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.3s ease-out;
+  will-change: transform;
+}
+
+.portrait-aura {
+  position: absolute;
+  inset: -14%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(92, 200, 224, 0.34) 0%,
+    rgba(92, 200, 224, 0.08) 44%,
+    transparent 70%
+  );
+  filter: blur(18px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.portrait-img {
+  position: relative;
+  z-index: 1;
   width: 100%;
   height: 100%;
   object-fit: contain;
@@ -609,20 +682,22 @@ img {
 }
 
 /* =========================================================
-   SEÇÕES & CABEÇALHOS (CORTINA / MASK REVEAL + LINHA)
+   SEÇÕES & CABEÇALHOS (ESPAÇAMENTO EQUILIBRADO)
    ========================================================= */
 .section {
-  padding: 5.5rem 0;
   scroll-margin-top: 74px;
 }
 
 .section-skills {
-  padding-top: 3rem;
+  padding: 3rem 0 2.25rem;
+}
+
+.section-certs {
+  padding: 2.5rem 0 2.25rem;
 }
 
 .section-edu {
-  padding-top: 1.5rem;
-  padding-bottom: 6rem;
+  padding: 2.5rem 0 5.5rem;
 }
 
 .section-header {
@@ -675,8 +750,7 @@ img {
 }
 
 /* =========================================================
-   COMPETÊNCIAS — "BORDA VIVA" + LINHA CIANO NO TOPO
-   (EXATAMENTE COMO NO teste-elementos.html)
+   COMPETÊNCIAS — BORDA VIVA DE 1px NOS 4 LADOS
    ========================================================= */
 .pillars-grid {
   display: grid;
@@ -692,7 +766,6 @@ img {
   overflow: hidden;
 }
 
-/* Contorno fino de 1px acende perto do mouse */
 .pillar::before {
   content: "";
   position: absolute;
@@ -719,26 +792,6 @@ img {
   padding: 2rem 1.85rem;
 }
 
-/* Linha superior ciano que se desenha ao entrar (igual .e-box::before) */
-.pillar-inner::before {
-  content: "";
-  position: absolute;
-  left: -1px;
-  right: -1px;
-  top: -1px;
-  height: 2px;
-  background: var(--accent);
-  transform-origin: left center;
-  transform: scaleX(0);
-  transition: transform 0.8s var(--ease) calc(var(--d, 0ms) + 120ms);
-  pointer-events: none;
-}
-
-.pillar.visible .pillar-inner::before {
-  transform: scaleX(1);
-}
-
-/* Cascata curta dos 3 blocos */
 .pillar:nth-child(1) { --d: 0ms; }
 .pillar:nth-child(2) { --d: 90ms; }
 .pillar:nth-child(3) { --d: 180ms; }
@@ -792,7 +845,6 @@ img {
 
 /* =========================================================
    CERTIFICAÇÕES & FORMAÇÃO (SEM SETAS + SWEEP + DIM + SPOT)
-   (EXATAMENTE COMO NO teste-elementos.html)
    ========================================================= */
 .ed-table {
   width: 100%;
@@ -833,12 +885,10 @@ img {
   outline: none;
 }
 
-/* Apagar irmãs (foco) */
 .ed-table.fx-dim:hover .ed-row:not(:hover) {
   opacity: 0.38;
 }
 
-/* Holofote que acompanha o cursor */
 .ed-row-link::before {
   content: "";
   position: absolute;
@@ -858,7 +908,6 @@ img {
   opacity: 1;
 }
 
-/* Linha ciano que corre na borda inferior */
 .ed-row-link::after {
   content: "";
   position: absolute;
@@ -1050,7 +1099,6 @@ img {
   filter: blur(0px);
 }
 
-/* Depois da entrada, libera filter e evita atraso no hover */
 .reveal.reveal-done {
   filter: none;
   transition-delay: 0ms;
@@ -1128,8 +1176,19 @@ img {
   }
 
   .section {
-    padding: 3.75rem 0;
     scroll-margin-top: 112px;
+  }
+
+  .section-skills {
+    padding: 2.75rem 0 1.75rem;
+  }
+
+  .section-certs {
+    padding: 2rem 0 1.75rem;
+  }
+
+  .section-edu {
+    padding: 2rem 0 4rem;
   }
 
   .pillars-grid {

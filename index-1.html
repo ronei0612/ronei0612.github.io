@@ -144,49 +144,57 @@
 
   <main>
     <!-- Hero -->
-    <section class="hero">
+    <section class="hero" id="hero">
       <div class="container hero-stage">
         <p class="hero-kicker mono hero-anim" style="--delay: 0.05s" data-i18n="hero.kicker">
           Borda da Mata, BR · UTC-3
         </p>
 
-        <div class="hero-display" aria-hidden="true">
-          <span class="hero-anim-display">engineer<span class="dot">.</span></span>
+        <div class="hero-display" id="heroDisplay" aria-hidden="true">
+          <span class="hero-display-drift" id="displayDrift">
+            <span class="hero-display-text hero-anim-display">engineer<span class="dot">.</span></span>
+          </span>
         </div>
 
         <div class="hero-grid">
-          <div class="hero-copy">
-            <p class="hero-role hero-anim" style="--delay: 0.2s">
+          <div class="hero-copy" id="heroCopy">
+            <p class="hero-role hero-anim" id="heroRole" style="--delay: 0.18s">
               <span class="mono brace">{</span>
-              <span data-i18n="hero.role">Software Engineer · .NET &amp; Cloud</span>
+              <span class="role-body">
+                <span id="roleText">Software Engineer · <span class="dot">.</span>NET &amp; Cloud</span>
+                <span class="role-cursor" aria-hidden="true"></span>
+              </span>
               <span class="mono brace">}</span>
             </p>
-            <h1 class="hero-title hero-anim" style="--delay: 0.32s">Ronei Costa Soares</h1>
-            <p class="hero-lead hero-anim" style="--delay: 0.44s" data-i18n="hero.summary">
+            <h1 class="hero-title hero-anim" style="--delay: 0.3s">Ronei Costa Soares</h1>
+            <p class="hero-lead hero-anim" style="--delay: 0.42s" data-i18n="hero.summary">
               Engenheiro de software focado em back-end, microsserviços, mensageria e cloud.
             </p>
 
-            <div class="hero-actions hero-anim" style="--delay: 0.56s">
-              <a class="action-primary link-sweep js-resume-link" href="https://drive.google.com/file/d/1cc8Gv8R4YquhvCYCVejLDkEPmab-4d6m/view" target="_blank" rel="noopener noreferrer">
+            <div class="hero-actions hero-anim" style="--delay: 0.54s">
+              <a class="action-magnetic js-resume-link" id="heroResumeBtn" href="https://drive.google.com/file/d/1cc8Gv8R4YquhvCYCVejLDkEPmab-4d6m/view" target="_blank" rel="noopener noreferrer">
                 <span data-i18n="hero.resume">Currículo</span>
                 <span class="arrow" aria-hidden="true">↗</span>
               </a>
             </div>
           </div>
 
-          <figure class="hero-portrait">
-            <!-- Depois de aprovar, mover para ./assets/profile.webp -->
-            <img
-              class="hero-anim-photo"
-              style="--delay: 0.28s"
-              src="https://lh3.googleusercontent.com/pw/AP1GczPck-aBvfsiY-2wAge20snD3gljErz15Aa2D1tYdM7Fi7sIVASItVa3dqBx7B0kX64MCU66A4T971Fo7F9EEOF7wm-WcGe5qmLkI0M3IsJZgWdb6iZNePsTtyAwnZw0BQTgVeBDg0Nch1lW2PvGq-wLfg=w913-h913-s-no-gm?authuser=0"
-              alt="Retrato de Ronei Costa Soares"
-              data-i18n-alt="hero.photoAlt"
-              width="320"
-              height="320"
-              loading="eager"
-              decoding="async"
-            />
+          <figure class="hero-portrait" id="heroPortrait">
+            <div class="portrait-drift" id="portraitDrift">
+              <div class="portrait-aura" aria-hidden="true"></div>
+              <!-- Depois de aprovar, mover para ./assets/profile.webp -->
+              <img
+                class="portrait-img hero-anim-photo"
+                style="--delay: 0.26s"
+                src="https://lh3.googleusercontent.com/pw/AP1GczPck-aBvfsiY-2wAge20snD3gljErz15Aa2D1tYdM7Fi7sIVASItVa3dqBx7B0kX64MCU66A4T971Fo7F9EEOF7wm-WcGe5qmLkI0M3IsJZgWdb6iZNePsTtyAwnZw0BQTgVeBDg0Nch1lW2PvGq-wLfg=w913-h913-s-no-gm?authuser=0"
+                alt="Retrato de Ronei Costa Soares"
+                data-i18n-alt="hero.photoAlt"
+                width="320"
+                height="320"
+                loading="eager"
+                decoding="async"
+              />
+            </div>
           </figure>
         </div>
       </div>
@@ -271,7 +279,7 @@
     </section>
 
     <!-- Certificações -->
-    <section id="certifications" class="section">
+    <section id="certifications" class="section section-certs">
       <div class="container">
         <div class="section-header reveal">
           <div class="title-mask">

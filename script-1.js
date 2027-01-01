@@ -161,6 +161,46 @@ const LIST_TRANSLATIONS = {
 };
 
 /* =========================================================
+   ROLE DO HERO: DIGITAÇÃO COM "|" SÓ ENQUANTO DIGITA
+   + PONTO AZUL EM ".NET" (SÓ NO HERO)
+   ========================================================= */
+let roleTypingTimer = null;
+
+function escapeHtml(str) {
+  return str
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
+}
+
+function formatHeroRole(str) {
+  return escapeHtml(str).replace(".NET", `<span class="dot">.</span>NET`);
+}
+
+function typeHeroRole(text, startDelay = 260) {
+  const roleWrap = document.getElementById("heroRole");
+  const roleEl = document.getElementById("roleText");
+  if (!roleWrap || !roleEl) return;
+
+  clearTimeout(roleTypingTimer);
+  roleEl.textContent = "";
+  roleWrap.classList.add("is-typing");
+
+  let i = 0;
+  const step = () => {
+    i += 1;
+    roleEl.innerHTML = formatHeroRole(text.slice(0, i));
+    if (i < text.length) {
+      roleTypingTimer = setTimeout(step, 44);
+    } else {
+      roleWrap.classList.remove("is-typing");
+    }
+  };
+
+  roleTypingTimer = setTimeout(step, startDelay);
+}
+
+/* =========================================================
    IDIOMA: ?lang= > localStorage > navigator.languages
    ========================================================= */
 let currentLang = "pt";
@@ -180,7 +220,7 @@ function detectInitialLang() {
   return langs.some((l) => l.toLowerCase().startsWith("pt")) ? "pt" : "en";
 }
 
-function applyLang(lang, persist = true) {
+function applyLang(lang, persist = true, animateRole = false) {
   currentLang = lang;
   const dict = TRANSLATIONS[lang];
   const lists = LIST_TRANSLATIONS[lang];
@@ -211,6 +251,14 @@ function applyLang(lang, persist = true) {
     if (!items) return;
     listEl.innerHTML = items.map((item) => `<li>${item}</li>`).join("");
   });
+
+  // Role do Hero (com ponto azul no .NET)
+  if (animateRole) {
+    typeHeroRole(dict["hero.role"], persist ? 60 : 260);
+  } else {
+    const roleEl = document.getElementById("roleText");
+    if (roleEl) roleEl.innerHTML = formatHeroRole(dict["hero.role"]);
+  }
 
   document.querySelectorAll(".js-resume-link").forEach((link) => {
     link.href = CONFIG.resumeUrl[lang];
@@ -300,9 +348,9 @@ document.addEventListener("DOMContentLoaded", () => {
   const yearEl = document.getElementById("currentYear");
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-  applyLang(detectInitialLang(), false);
+  applyLang(detectInitialLang(), false, true);
   document.querySelectorAll(".lang-btn").forEach((btn) => {
-    btn.addEventListener("click", () => applyLang(btn.dataset.lang, true));
+    btn.addEventListener("click", () => applyLang(btn.dataset.lang, true, true));
   });
 
   setupMenuOverlay();
@@ -331,25 +379,27 @@ document.addEventListener("DOMContentLoaded", () => {
   window.addEventListener("resize", updateProgress, { passive: true });
   updateProgress();
 
-  // 2. Parallax sutil no Hero
-  const hero = document.querySelector(".hero");
-  const display = document.querySelector(".hero-display");
-  const copy = document.querySelector(".hero-copy");
-  const portrait = document.querySelector(".hero-portrait");
-  if (hero && display && copy && portrait) {
+  // 2. Parallax + Mouse drift (2.5D) no Hero
+  const hero = document.getElementById("hero");
+  const heroDisplay = document.getElementById("heroDisplay");
+  const displayDrift = document.getElementById("displayDrift");
+  const heroCopy = document.getElementById("heroCopy");
+  const heroPortrait = document.getElementById("heroPortrait");
+  const portraitDrift = document.getElementById("portraitDrift");
+
+  if (hero && heroDisplay && heroCopy && heroPortrait) {
     let ticking = false;
     const updateParallax = () => {
       ticking = false;
-      const rect = hero.getBoundingClientRect();
-      const heroHeight = Math.max(rect.height, 1);
-      const scrolled = Math.min(Math.max(-rect.top, 0), heroHeight);
-      const progress = scrolled / heroHeight;
+      const r = hero.getBoundingClientRect();
+      const h = Math.max(r.height, 1);
+      const hp = Math.min(1, Math.max(0, -r.top / h));
       const factor = window.innerWidth <= 820 ? 0.45 : 1;
 
-      display.style.transform = `translate3d(${(progress * 56 * factor).toFixed(2)}px, ${(progress * 16 * factor).toFixed(2)}px, 0)`;
-      display.style.opacity = (1 - progress * (window.innerWidth <= 820 ? 0.35 : 0.62)).toFixed(3);
-      copy.style.transform = `translate3d(0, ${(progress * 24 * factor).toFixed(2)}px, 0)`;
-      portrait.style.transform = `translate3d(0, ${(progress * 44 * factor).toFixed(2)}px, 0)`;
+      heroDisplay.style.transform = `translate3d(${(hp * 58 * factor).toFixed(2)}px, ${(hp * 16 * factor).toFixed(2)}px, 0)`;
+      heroDisplay.style.opacity = (1 - hp * (window.innerWidth <= 820 ? 0.35 : 0.6)).toFixed(3);
+      heroCopy.style.transform = `translate3d(0, ${(hp * 24 * factor).toFixed(2)}px, 0)`;
+      heroPortrait.style.transform = `translate3d(0, ${(hp * 42 * factor).toFixed(2)}px, 0)`;
     };
 
     const onScroll = () => {
@@ -358,12 +408,49 @@ document.addEventListener("DOMContentLoaded", () => {
         requestAnimationFrame(updateParallax);
       }
     };
+
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll, { passive: true });
     updateParallax();
+
+    if (displayDrift && portraitDrift) {
+      hero.addEventListener(
+        "pointermove",
+        (e) => {
+          const r = hero.getBoundingClientRect();
+          const nx = (e.clientX - r.left) / r.width - 0.5;
+          const ny = (e.clientY - r.top) / r.height - 0.5;
+          displayDrift.style.transform = `translate3d(${(nx * -28).toFixed(1)}px, ${(ny * -14).toFixed(1)}px, 0)`;
+          portraitDrift.style.transform = `translate3d(${(nx * 18).toFixed(1)}px, ${(ny * 12).toFixed(1)}px, 0)`;
+        },
+        { passive: true }
+      );
+
+      hero.addEventListener("pointerleave", () => {
+        displayDrift.style.transform = "";
+        portraitDrift.style.transform = "";
+      });
+    }
   }
 
-  // 3. Posição do cursor para "Borda viva" (Competências) e "Holofote" (Linhas)
+  // 3. Botão Currículo Magnético
+  const heroResumeBtn = document.getElementById("heroResumeBtn");
+  if (heroResumeBtn) {
+    heroResumeBtn.addEventListener("pointermove", (e) => {
+      const r = heroResumeBtn.getBoundingClientRect();
+      const dx = (e.clientX - (r.left + r.width / 2)) * 0.25;
+      const dy = (e.clientY - (r.top + r.height / 2)) * 0.3;
+      heroResumeBtn.style.setProperty("--tx", `${dx.toFixed(1)}px`);
+      heroResumeBtn.style.setProperty("--ty", `${dy.toFixed(1)}px`);
+    });
+
+    heroResumeBtn.addEventListener("pointerleave", () => {
+      heroResumeBtn.style.setProperty("--tx", "0px");
+      heroResumeBtn.style.setProperty("--ty", "0px");
+    });
+  }
+
+  // 4. Posição do cursor para "Borda viva" (Competências) e "Holofote" (Linhas)
   document.querySelectorAll("[data-cursor]").forEach((el) => {
     el.addEventListener("pointermove", (e) => {
       const r = el.getBoundingClientRect();
@@ -372,7 +459,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // 4. Reveal suave ao rolar (Fade-up + Blur + Cortina + Linhas)
+  // 5. Reveal suave ao rolar (Fade-up + Blur + Cortina + Linhas)
   const reveals = document.querySelectorAll(".reveal");
   if ("IntersectionObserver" in window) {
     const observer = new IntersectionObserver(
