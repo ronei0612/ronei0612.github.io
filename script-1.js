@@ -6,7 +6,7 @@ const CONFIG = {
   // Quando os PDFs ATS finais estiverem prontos, atualize os links abaixo:
   resumeUrl: {
     pt: "https://drive.google.com/file/d/1cc8Gv8R4YquhvCYCVejLDkEPmab-4d6m/view",
-    en: "https://drive.google.com/file/d/1cc8Gv8R4YquhvCYCVejLDkEPmab-4d6m/view", // <-- TODO: substituir pelo link do Resume ATS em inglês
+    en: "https://drive.google.com/file/d/1bErrZABwcovTAcIOKEUMofVhq3q_I0NY/view",
   },
 };
 
@@ -43,7 +43,7 @@ const TRANSLATIONS = {
     "skills.principles.title": "Principles",
 
     "cert.title": "Certificações",
-    "cert.anthropic.date": "Dez 2026 — 2027",
+    "cert.anthropic.date": "Dez 2026",
     "cert.az900.date": "Abr 2025",
 
     "edu.title": "Formação & Cursos",
@@ -91,7 +91,7 @@ const TRANSLATIONS = {
     "skills.principles.title": "Principles",
 
     "cert.title": "Certifications",
-    "cert.anthropic.date": "Dec 2026 — 2027",
+    "cert.anthropic.date": "Dec 2026",
     "cert.az900.date": "Apr 2025",
 
     "edu.title": "Education & Courses",
