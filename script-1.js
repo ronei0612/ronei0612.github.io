@@ -321,22 +321,77 @@ document.addEventListener("DOMContentLoaded", () => {
     btn.addEventListener("click", () => copyText(btn.dataset.copy));
   });
 
-  // Reveal suave ao rolar
+  // 1. Progresso de scroll no topo (cresce ao descer, diminui ao subir)
+  const updateProgress = () => {
+    const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    const p = Math.min(1, Math.max(0, window.scrollY / max));
+    document.documentElement.style.setProperty("--progress", p.toFixed(4));
+  };
+  window.addEventListener("scroll", updateProgress, { passive: true });
+  window.addEventListener("resize", updateProgress, { passive: true });
+  updateProgress();
+
+  // 2. Parallax sutil no Hero
+  const hero = document.querySelector(".hero");
+  const display = document.querySelector(".hero-display");
+  const copy = document.querySelector(".hero-copy");
+  const portrait = document.querySelector(".hero-portrait");
+  if (hero && display && copy && portrait) {
+    let ticking = false;
+    const updateParallax = () => {
+      ticking = false;
+      const rect = hero.getBoundingClientRect();
+      const heroHeight = Math.max(rect.height, 1);
+      const scrolled = Math.min(Math.max(-rect.top, 0), heroHeight);
+      const progress = scrolled / heroHeight;
+      const factor = window.innerWidth <= 820 ? 0.45 : 1;
+
+      display.style.transform = `translate3d(${(progress * 56 * factor).toFixed(2)}px, ${(progress * 16 * factor).toFixed(2)}px, 0)`;
+      display.style.opacity = (1 - progress * (window.innerWidth <= 820 ? 0.35 : 0.62)).toFixed(3);
+      copy.style.transform = `translate3d(0, ${(progress * 24 * factor).toFixed(2)}px, 0)`;
+      portrait.style.transform = `translate3d(0, ${(progress * 44 * factor).toFixed(2)}px, 0)`;
+    };
+
+    const onScroll = () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(updateParallax);
+      }
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+    updateParallax();
+  }
+
+  // 3. Posição do cursor para "Borda viva" (Competências) e "Holofote" (Linhas)
+  document.querySelectorAll("[data-cursor]").forEach((el) => {
+    el.addEventListener("pointermove", (e) => {
+      const r = el.getBoundingClientRect();
+      el.style.setProperty("--mx", `${e.clientX - r.left}px`);
+      el.style.setProperty("--my", `${e.clientY - r.top}px`);
+    });
+  });
+
+  // 4. Reveal suave ao rolar (Fade-up + Blur + Cortina + Linhas)
   const reveals = document.querySelectorAll(".reveal");
   if ("IntersectionObserver" in window) {
     const observer = new IntersectionObserver(
       (entries, obs) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            entry.target.classList.add("visible");
-            obs.unobserve(entry.target);
+            const el = entry.target;
+            el.classList.add("visible");
+            const rawD = getComputedStyle(el).getPropertyValue("--d").trim();
+            const delay = rawD.endsWith("ms") ? parseFloat(rawD) : 0;
+            setTimeout(() => el.classList.add("reveal-done"), delay + 720);
+            obs.unobserve(el);
           }
         });
       },
-      { threshold: 0.1 }
+      { threshold: 0.05 }
     );
     reveals.forEach((el) => observer.observe(el));
   } else {
-    reveals.forEach((el) => el.classList.add("visible"));
+    reveals.forEach((el) => el.classList.add("visible", "reveal-done"));
   }
 });
